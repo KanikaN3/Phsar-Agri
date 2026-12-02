@@ -1,58 +1,44 @@
 package com.example.phsar_agri.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+// Material 3 uses these "roles" everywhere (buttons, cards, nav bar...).
+// We map every role to a Phsar-Agri color so no default purple appears.
+private val PhsarAgriColors = lightColorScheme(
+    primary = PrimaryGreen,
     onPrimary = Color.White,
+    primaryContainer = AccentSurface,
+    onPrimaryContainer = PrimaryGreen,
+    secondary = PrimaryGreen,
     onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    secondaryContainer = AccentSurface,     // the pill behind the selected nav icon
+    onSecondaryContainer = PrimaryGreen,
+    background = BackgroundLight,
+    onBackground = TextPrimary,
+    surface = SurfaceWhite,
+    onSurface = TextPrimary,
+    surfaceVariant = AccentSurface,
+    onSurfaceVariant = TextSecondary,
+    surfaceTint = PrimaryGreen,
+    surfaceContainerLowest = SurfaceWhite,
+    surfaceContainerLow = BackgroundLight,
+    surfaceContainer = SurfaceWhite,
+    surfaceContainerHigh = BackgroundLight,
+    surfaceContainerHighest = AccentSurface,
+    outline = BorderLight,
+    outlineVariant = BorderLight,
+    error = ErrorRed,
+    onError = Color.White
 )
 
 @Composable
-fun PhsarAgriTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun PhsarAgriTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
+        colorScheme = PhsarAgriColors,
+        typography = Typography,   // from Type.kt (generated, keep it)
         content = content
     )
 }
