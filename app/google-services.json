@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "261638676613",
+    "project_id": "phsar-agri",
+    "storage_bucket": "phsar-agri.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:261638676613:android:9ff5ff404fb59294ab49ec",
+        "android_client_info": {
+          "package_name": "com.phsaragri.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBDjhEFWNl3gsJQN6GjK6tDxadTXePCUz8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
