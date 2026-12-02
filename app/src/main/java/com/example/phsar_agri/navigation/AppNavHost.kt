@@ -1,6 +1,7 @@
 package com.example.phsar_agri.navigation
 
 import androidx.compose.foundation.layout.padding
+import com.example.phsar_agri.ui.screens.auth.AuthTestScreen
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -81,10 +82,7 @@ fun AppNavHost() {
                 )
             }
             composable(Routes.PROFILE) {
-                PlaceholderScreen(
-                    title = "Profile",
-                    message = "Guests will see Log In and Create Account here (Step 3)."
-                )
+                AuthTestScreen()   // TEMPORARY (Step 3A test)
             }
         }
     }
