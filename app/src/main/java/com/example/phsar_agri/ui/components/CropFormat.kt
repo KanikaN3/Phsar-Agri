@@ -1,4 +1,6 @@
 package com.example.phsar_agri.ui.components
+// Formats crop prices and available quantities.
+
 
 import com.example.phsar_agri.data.model.Crop
 import java.util.Locale

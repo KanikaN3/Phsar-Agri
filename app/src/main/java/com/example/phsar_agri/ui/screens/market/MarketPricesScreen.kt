@@ -2,6 +2,7 @@ package com.example.phsar_agri.ui.screens.market
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,11 +29,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -57,6 +62,10 @@ fun MarketPricesScreen(viewModel: MarketPricesViewModel = viewModel()) {
     val uiState by viewModel.uiState.collectAsState()
     val query by viewModel.query.collectAsState()
 
+    // Which crop's price history is open (we keep the id, so the sheet shows live data)
+    var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
+    val selected = uiState.prices.find { it.priceId == selectedId }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp),
@@ -65,14 +74,14 @@ fun MarketPricesScreen(viewModel: MarketPricesViewModel = viewModel()) {
         // ----- Title -----
         item {
             Text(
-                "Market Prices",
+                stringResource(R.string.nav_market_prices),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                "Check typical crop prices before you buy or sell.",
+                stringResource(R.string.market_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextSecondary
             )
@@ -83,14 +92,17 @@ fun MarketPricesScreen(viewModel: MarketPricesViewModel = viewModel()) {
             OutlinedTextField(
                 value = query,
                 onValueChange = viewModel::onQueryChange,
-                placeholder = { Text("Search crop", color = TextTertiary) },
+                placeholder = { Text(stringResource(R.string.search_crop), color = TextTertiary) },
                 leadingIcon = {
                     Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = TextSecondary)
                 },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
                         IconButton(onClick = { viewModel.onQueryChange("") }) {
-                            Icon(painterResource(R.drawable.ic_close), contentDescription = "Clear search")
+                            Icon(
+                                painterResource(R.drawable.ic_close),
+                                contentDescription = stringResource(R.string.clear_search)
+                            )
                         }
                     }
                 },
@@ -116,13 +128,13 @@ fun MarketPricesScreen(viewModel: MarketPricesViewModel = viewModel()) {
                     .padding(16.dp)
             ) {
                 Text(
-                    "🇰🇭  Cambodia  •  USD / kg",
+                    stringResource(R.string.market_region),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    "Typical price ranges · Sample data, not official prices",
+                    stringResource(R.string.market_sample_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary
                 )
@@ -142,27 +154,36 @@ fun MarketPricesScreen(viewModel: MarketPricesViewModel = viewModel()) {
 
             uiState.errorMessage != null -> item { Message(uiState.errorMessage!!) }
 
-            uiState.totalCount == 0 -> item { Message("No prices yet.") }
+            uiState.totalCount == 0 -> item { Message(stringResource(R.string.no_prices_yet)) }
 
-            uiState.prices.isEmpty() -> item { Message("No crop matches \"$query\".") }
+            uiState.prices.isEmpty() -> item { Message(stringResource(R.string.no_crop_matches, query)) }
 
             else -> {
                 item {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "Crops",
+                            stringResource(R.string.crops),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.weight(1f)
                         )
-                        Text("Price range", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                        Text(
+                            stringResource(R.string.price_range),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextSecondary
+                        )
                     }
+                    Text(
+                        stringResource(R.string.tap_for_history),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextTertiary
+                    )
                     Spacer(Modifier.height(8.dp))
-                    PriceList(uiState.prices)
+                    PriceList(uiState.prices, onClick = { selectedId = it.priceId })
                 }
                 item {
                     Text(
-                        "Real prices change with quality, season and location. Always confirm the final price with the farmer.",
+                        stringResource(R.string.market_footer),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )
@@ -170,11 +191,16 @@ fun MarketPricesScreen(viewModel: MarketPricesViewModel = viewModel()) {
             }
         }
     }
+
+    // ----- Price history sheet -----
+    selected?.let { price ->
+        PriceHistorySheet(price = price, onDismiss = { selectedId = null })
+    }
 }
 
 /** All rows inside one white card, with thin lines between them. */
 @Composable
-private fun PriceList(prices: List<MarketPrice>) {
+private fun PriceList(prices: List<MarketPrice>, onClick: (MarketPrice) -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -183,7 +209,7 @@ private fun PriceList(prices: List<MarketPrice>) {
             .border(1.dp, BorderLight, RoundedCornerShape(16.dp))
     ) {
         prices.forEachIndexed { index, price ->
-            PriceRow(price)
+            PriceRow(price, onClick = { onClick(price) })
             if (index < prices.lastIndex) {
                 HorizontalDivider(color = BorderLight, modifier = Modifier.padding(horizontal = 16.dp))
             }
@@ -192,10 +218,11 @@ private fun PriceList(prices: List<MarketPrice>) {
 }
 
 @Composable
-private fun PriceRow(item: MarketPrice) {
+private fun PriceRow(item: MarketPrice, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -205,7 +232,7 @@ private fun PriceRow(item: MarketPrice) {
             Text(item.cropName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             item.updatedAt?.let {
                 Text(
-                    "Updated ${dateFormat.format(it.toDate())}",
+                    stringResource(R.string.updated_on, dateFormat.format(it.toDate())),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary
                 )
@@ -218,7 +245,11 @@ private fun PriceRow(item: MarketPrice) {
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
-            Text("per ${item.unit}", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+            Text(
+                stringResource(R.string.per_unit, item.unit),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextSecondary
+            )
         }
     }
 }

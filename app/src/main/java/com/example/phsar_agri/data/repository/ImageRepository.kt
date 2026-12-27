@@ -1,5 +1,5 @@
 package com.example.phsar_agri.data.repository
-
+// Handles image compression and Cloudinary uploads.
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder

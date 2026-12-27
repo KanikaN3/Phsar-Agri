@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -30,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -73,24 +73,32 @@ fun SwitchRoleScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back")
+                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
             }
-            Text("Switch Role", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.switch_role),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
         }
         Spacer(Modifier.height(16.dp))
 
-        Text("One account. Two ways to connect.", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+        Text(
+            stringResource(R.string.switch_role_title),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.SemiBold
+        )
         Spacer(Modifier.height(8.dp))
         Text(
-            "Use Farmer and Buyer with the same account. Your profile, products and chats stay the same.",
+            stringResource(R.string.switch_role_text),
             style = MaterialTheme.typography.bodyMedium,
             color = TextSecondary
         )
         Spacer(Modifier.height(20.dp))
 
         RoleOptionCard(
-            title = "Farmer",
-            description = "Post and manage your harvest listings",
+            title = stringResource(R.string.role_farmer),
+            description = stringResource(R.string.farmer_role_desc),
             role = UserRole.FARMER,
             user = user,
             phone = phone,
@@ -101,8 +109,8 @@ fun SwitchRoleScreen(
         )
         Spacer(Modifier.height(14.dp))
         RoleOptionCard(
-            title = "Buyer",
-            description = "Browse products and contact farmers",
+            title = stringResource(R.string.role_buyer),
+            description = stringResource(R.string.buyer_role_desc),
             role = UserRole.BUYER,
             user = user,
             phone = phone,
@@ -149,11 +157,13 @@ private fun RoleOptionCard(
             .padding(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f))
+            Text(
+                title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f)
+            )
             if (isCurrent) {
                 Text(
-                    "Current role",
+                    stringResource(R.string.current_role),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
@@ -162,7 +172,11 @@ private fun RoleOptionCard(
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 )
             } else if (!isActivated) {
-                Text("Not activated", style = MaterialTheme.typography.labelSmall, color = TextSecondary)
+                Text(
+                    stringResource(R.string.not_activated),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = TextSecondary
+                )
             }
         }
         Spacer(Modifier.height(4.dp))
@@ -171,30 +185,30 @@ private fun RoleOptionCard(
 
         when {
             isCurrent -> Text(
-                "You are using this role now.",
+                stringResource(R.string.using_this_role),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary
             )
             isActivated -> PrimaryButton(
-                text = "Switch to $title",
+                text = stringResource(R.string.switch_to, title),
                 onClick = { onSwitch(role) },
                 isLoading = isLoading
             )
             else -> {
                 if (needsPhone) {
                     AppTextField(
-                        label = "Phone number",
+                        label = stringResource(R.string.phone_number),
                         value = phone,
                         onValueChange = onPhoneChange,
-                        placeholder = "e.g. 012 345 678",
+                        placeholder = stringResource(R.string.phone_hint),
                         keyboardType = KeyboardType.Phone,
-                        helperText = "Farmers need a phone number so buyers can call you.",
+                        helperText = stringResource(R.string.farmer_needs_phone),
                         enabled = !isLoading
                     )
                     Spacer(Modifier.height(10.dp))
                 }
                 PrimaryButton(
-                    text = "Activate $title",
+                    text = stringResource(R.string.activate_role, title),
                     onClick = { onActivate(role, needsPhone) },
                     isLoading = isLoading
                 )

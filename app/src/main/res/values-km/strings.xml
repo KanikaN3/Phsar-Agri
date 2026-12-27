@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Language -->
+    <string name="language">ភាសា</string>
+
+    <!-- Log in -->
+    <string name="welcome_back">សូមស្វាគមន៍</string>
+    <string name="login_subtitle">ចូលគណនីរបស់អ្នក</string>
+    <string name="email_or_phone">អ៊ីមែល ឬលេខទូរស័ព្ទ</string>
+    <string name="password">ពាក្យសម្ងាត់</string>
+    <string name="forgot_password">ភ្លេចពាក្យសម្ងាត់?</string>
+    <string name="log_in">ចូល</string>
+    <string name="logging_in">កំពុងចូល…</string>
+    <string name="continue_text">បន្ត</string>
+    <string name="sending_code">កំពុងផ្ញើលេខកូដ…</string>
+    <string name="phone_code_hint">យើងនឹងផ្ញើលេខកូដ ៦ ខ្ទង់ទៅលេខនេះ។</string>
+    <string name="enter_code_sent_to">បញ្ចូលលេខកូដ ៦ ខ្ទង់ដែលយើងបានផ្ញើទៅ %1$s។</string>
+    <string name="six_digit_code">លេខកូដ ៦ ខ្ទង់</string>
+    <string name="verify">ផ្ទៀងផ្ទាត់</string>
+    <string name="checking">កំពុងពិនិត្យ…</string>
+    <string name="change_number">ប្តូរលេខ</string>
+    <string name="resend_code">ផ្ញើលេខកូដម្តងទៀត</string>
+    <string name="resend_in">ផ្ញើម្តងទៀតក្នុង %1$d វិនាទី</string>
+    <string name="no_account">មិនទាន់មានគណនី?</string>
+    <string name="sign_up">ចុះឈ្មោះ</string>
+    <string name="continue_as_guest">បន្តជាភ្ញៀវ</string>
+    <!-- Bottom bar -->
+    <string name="nav_home">ទំព័រដើម</string>
+    <string name="nav_market_prices">តម្លៃទីផ្សារ</string>
+    <string name="nav_sell">លក់</string>
+    <string name="nav_chat">ជជែក</string>
+    <string name="nav_profile">គណនី</string>
+    <!-- Profile -->
+    <string name="profile_title">គណនី</string>
+    <string name="phone_label">ទូរស័ព្ទ៖ %1$s</string>
+    <string name="not_added">មិនទាន់បញ្ចូល</string>
+    <string name="current_role">តួនាទីបច្ចុប្បន្ន</string>
+    <string name="switch_role">ប្តូរតួនាទី</string>
+    <string name="role_farmer">កសិករ</string>
+    <string name="role_buyer">អ្នកទិញ</string>
+    <string name="edit_profile">កែប្រែគណនី</string>
+    <string name="my_public_profile">គណនីសាធារណៈរបស់ខ្ញុំ</string>
+    <string name="help_support">ជំនួយ</string>
+    <string name="log_out">ចាកចេញ</string>
+    <!-- Register -->
+    <string name="register_title">ចុះឈ្មោះ</string>
+    <string name="register_subtitle">បង្កើតគណនីថ្មីរបស់អ្នក</string>
+    <string name="i_want_to">ខ្ញុំចង់</string>
+    <string name="farmer_subtitle">លក់ដំណាំរបស់ខ្ញុំ</string>
+    <string name="buyer_subtitle">ទិញដំណាំស្រស់ៗ</string>
+    <string name="full_name">ឈ្មោះពេញ</string>
+    <string name="phone_number">លេខទូរស័ព្ទ</string>
+    <string name="phone_number_optional">លេខទូរស័ព្ទ (មិនបង្ខំ)</string>
+    <string name="password_min">ពាក្យសម្ងាត់ (យ៉ាងតិច ៦ តួ)</string>
+    <string name="creating_account">កំពុងបង្កើតគណនី…</string>
+    <string name="send_code">ផ្ញើលេខកូដ</string>
+    <string name="email_link_hint">យើងនឹងផ្ញើតំណភ្ជាប់ទៅអ៊ីមែលរបស់អ្នក ដើម្បីបញ្ជាក់។</string>
+    <string name="have_account">មានគណនីរួចហើយ?</string>
+    <string name="or_continue_with">ឬបន្តជាមួយ</string>
+    <!-- Home -->
+    <string name="search_products">ស្វែងរកផលិតផល ឬទីតាំង</string>
+    <string name="clear_search">សម្អាតការស្វែងរក</string>
+    <string name="filter_products">តម្រងផលិតផល</string>
+    <string name="category_all">ទាំងអស់</string>
+    <string name="explore_products">រុករកផលិតផល</string>
+    <string name="listing_one">1 ផលិតផល</string>
+    <string name="listings_count">%1$d ផលិតផល</string>
+    <string name="filter_on_one">បើកតម្រង 1</string>
+    <string name="filters_on_count">បើកតម្រង %1$d</string>
+    <string name="clear_all">សម្អាតទាំងអស់</string>
+    <string name="no_products_yet">មិនទាន់មានផលិតផលទេ។ សូមត្រឡប់មកមើលពេលក្រោយ!</string>
+    <string name="no_products_match">គ្មានផលិតផលត្រូវនឹងការស្វែងរក ឬតម្រងរបស់អ្នកទេ។</string>
+    <string name="products_footer">ផលិតផលពីកសិករទូទាំងប្រទេសកម្ពុជា។</string>
+    <string name="banner_title">ដំណាំស្រស់ៗ ផ្ទាល់ពីកសិករ</string>
+    <string name="banner_subtitle">គាំទ្រកសិករខ្មែរ និងទទួលបានតម្លៃសមរម្យ</string>
+
+    <!-- Market Prices -->
+    <string name="market_subtitle">ពិនិត្យតម្លៃដំណាំជាមធ្យម មុនពេលទិញ ឬលក់។</string>
+    <string name="search_crop">ស្វែងរកដំណាំ</string>
+    <string name="market_region">🇰🇭  កម្ពុជា  •  ដុល្លារ / គីឡូ</string>
+    <string name="market_sample_note">ចន្លោះតម្លៃជាមធ្យម · ទិន្នន័យគំរូ មិនមែនតម្លៃផ្លូវការ</string>
+    <string name="no_prices_yet">មិនទាន់មានតម្លៃទេ។</string>
+    <string name="no_crop_matches">គ្មានដំណាំត្រូវនឹង \"%1$s\" ទេ។</string>
+    <string name="crops">ដំណាំ</string>
+    <string name="price_range">ចន្លោះតម្លៃ</string>
+    <string name="market_footer">តម្លៃពិតប្រែប្រួលតាមគុណភាព រដូវកាល និងទីតាំង។ សូមបញ្ជាក់តម្លៃចុងក្រោយជាមួយកសិករជានិច្ច។</string>
+    <string name="updated_on">ធ្វើបច្ចុប្បន្នភាព %1$s</string>
+    <string name="per_unit">ក្នុងមួយ %1$s</string>
+
+    <!-- Product details -->
+    <string name="back">ថយក្រោយ</string>
+    <string name="product_details">ព័ត៌មានផលិតផល</string>
+    <string name="something_wrong">មានបញ្ហាអ្វីមួយ។</string>
+    <string name="go_back">ត្រឡប់ក្រោយ</string>
+    <string name="own_listing_note">នេះជាផលិតផលរបស់អ្នក។ អ្នកទិញនឹងឃើញប៊ូតុង ជជែក និង ហៅ នៅទីនេះ។</string>
+    <string name="edit_product">កែប្រែផលិតផល</string>
+    <string name="contact_note">ទាក់ទងកសិករដោយផ្ទាល់ ដើម្បីព្រមព្រៀងលើបរិមាណ តម្លៃ និងការទទួលទំនិញ។ ការបង់ប្រាក់មិនធ្វើក្នុងកម្មវិធីទេ។</string>
+    <string name="available">មានលក់</string>
+    <string name="sold_out">លក់អស់</string>
+    <string name="sold_by">លក់ដោយ</string>
+    <string name="farmer_province">កសិករ · %1$s</string>
+    <string name="view_farmer_profile">មើលគណនីកសិករ</string>
+    <string name="call">ហៅ</string>
+    <string name="no_phone">កសិករនេះមិនទាន់មានលេខទូរស័ព្ទទេ។</string>
+
+    <!-- Chat (guest) -->
+    <string name="your_messages">សាររបស់អ្នក</string>
+    <string name="chat_login_message">ចូលគណនី ដើម្បីជជែកជាមួយកសិករ និងអ្នកទិញ។</string>
+    <string name="create_an_account">បង្កើតគណនី</string>
+    <!-- Chat -->
+    <string name="search_conversations">ស្វែងរកការសន្ទនា</string>
+    <string name="no_conversations">មិនទាន់មានការសន្ទនាទេ។\nពេលអ្នកជជែកជាមួយកសិករ ឬអ្នកទិញ វានឹងបង្ហាញនៅទីនេះ។</string>
+    <string name="no_conversation_matches">គ្មានការសន្ទនាត្រូវនឹង \"%1$s\" ទេ។</string>
+    <string name="user_fallback">អ្នកប្រើ</string>
+    <string name="you_prefix">អ្នក៖ %1$s</string>
+    <string name="today">ថ្ងៃនេះ</string>
+    <string name="yesterday">ម្សិលមិញ</string>
+    <string name="could_not_open_chat">មិនអាចបើកការជជែកបានទេ។</string>
+    <string name="no_messages_yet">មិនទាន់មានសារទេ។\nសួរអំពីតម្លៃ បរិមាណ ឬការទទួលទំនិញ។</string>
+    <string name="sending">កំពុងផ្ញើ…</string>
+    <string name="write_message">សរសេរសារ…</string>
+    <string name="send">ផ្ញើ</string>
+    <string name="cambodia">កម្ពុជា</string>
+
+    <!-- Farmer profile -->
+    <string name="farmer_profile">គណនីកសិករ</string>
+    <string name="products">ផលិតផល</string>
+    <string name="no_products_now">មិនមានផលិតផលនៅពេលនេះទេ។</string>
+    <string name="on_since">នៅលើ Phsar-Agri តាំងពី %1$s</string>
+    <string name="how_buyers_see">នេះជារបៀបដែលអ្នកទិញឃើញគណនីរបស់អ្នក។</string>
+    <string name="reviews">ការវាយតម្លៃ</string>
+    <string name="no_reviews_yet">មិនទាន់មានការវាយតម្លៃទេ។</string>
+    <string name="review_one">1 ការវាយតម្លៃ</string>
+    <string name="reviews_count">%1$d ការវាយតម្លៃ</string>
+    <string name="edit_your_review">កែប្រែការវាយតម្លៃរបស់អ្នក</string>
+    <string name="write_a_review">សរសេរការវាយតម្លៃ</string>
+    <string name="reviews_not_verified">ការវាយតម្លៃមិនមែនជាការទិញដែលបានផ្ទៀងផ្ទាត់ទេ។</string>
+
+    <!-- Write review -->
+    <string name="review_updated">បានកែប្រែការវាយតម្លៃ</string>
+    <string name="thanks_review">សូមអរគុណសម្រាប់ការវាយតម្លៃ!</string>
+    <string name="review_deleted">បានលុបការវាយតម្លៃ</string>
+    <string name="share_experience">ចែករំលែកបទពិសោធន៍របស់អ្នកជាមួយកសិករនេះ។</string>
+    <string name="your_rating">ផ្កាយរបស់អ្នក</string>
+    <string name="your_review_optional">មតិរបស់អ្នក (មិនបង្ខំ)</string>
+    <string name="review_placeholder">ប្រាប់អ្នកដទៃអំពីគុណភាពផលិតផល ការទំនាក់ទំនង និងបទពិសោធន៍របស់អ្នក។</string>
+    <string name="review_rules">សូមសរសេរដោយស្មោះត្រង់ និងគួរសម។ ឈ្មោះរបស់អ្នកនឹងបង្ហាញជាមួយការវាយតម្លៃ។ ការវាយតម្លៃមិនមែនជាការទិញដែលបានផ្ទៀងផ្ទាត់ទេ។</string>
+    <string name="saving">កំពុងរក្សាទុក…</string>
+    <string name="update_review">កែប្រែការវាយតម្លៃ</string>
+    <string name="submit_review">បញ្ជូនការវាយតម្លៃ</string>
+    <string name="cancel">បោះបង់</string>
+    <string name="delete_my_review">លុបការវាយតម្លៃរបស់ខ្ញុំ</string>
+    <string name="delete_review_title">លុបការវាយតម្លៃរបស់អ្នក?</string>
+    <string name="delete_review_text">ផ្កាយ និងមតិរបស់អ្នកនឹងត្រូវដកចេញពីគណនីកសិករនេះ។</string>
+    <string name="delete">លុប</string>
+    <string name="keep_review">រក្សាទុក</string>
+    <string name="stars_cd">%1$d ផ្កាយ</string>
+    <string name="rating_poor">ខ្សោយ</string>
+    <string name="rating_fair">មធ្យម</string>
+    <string name="rating_good">ល្អ</string>
+    <string name="rating_very_good">ល្អណាស់</string>
+    <string name="rating_excellent">ល្អឥតខ្ចោះ</string>
+    <string name="tap_to_rate">ចុចលើផ្កាយដើម្បីវាយតម្លៃ</string>
+    <!-- Sell -->
+    <string name="sell_headline">ផលដំណាំរបស់អ្នក ភ្ជាប់ទៅអ្នកទិញ</string>
+    <string name="sell_subtitle">ដាក់លក់ផលិតផល និងគ្រប់គ្រងវានៅកន្លែងតែមួយ។</string>
+    <string name="share_next_harvest">ចែករំលែកផលដំណាំថ្មីរបស់អ្នក</string>
+    <string name="share_next_harvest_text">បន្ថែមរូបថត តម្លៃ និងបរិមាណដែលអ្នកមាន។ អ្នកទិញអាចរកឃើញភ្លាមៗ។</string>
+    <string name="post_new_product">ដាក់លក់ផលិតផលថ្មី</string>
+    <string name="my_products">ផលិតផលរបស់ខ្ញុំ</string>
+    <string name="my_products_text">មើល កែប្រែ ឬលុបផលិតផលដែលអ្នកបានដាក់លក់។</string>
+    <string name="buyers_contact_you">អ្នកទិញនឹងទាក់ទងអ្នកផ្ទាល់តាមការជជែក ឬទូរស័ព្ទ។</string>
+
+    <!-- Post / edit product -->
+    <string name="post_subtitle">ចែករំលែកផលដំណាំរបស់អ្នកជាមួយអ្នកទិញទូទាំងកម្ពុជា។</string>
+    <string name="photos">រូបថត</string>
+    <string name="photos_hint">បន្ថែមរូបថតបានរហូតដល់ %1$d។ រូបទីមួយជារូបគម្រប។</string>
+    <string name="photos_count">រូបថត (%1$d/%2$d)</string>
+    <string name="product_name">ឈ្មោះផលិតផល</string>
+    <string name="product_name_hint">ឧ. ប៉េងប៉ោះស្រស់</string>
+    <string name="category">ប្រភេទ</string>
+    <string name="choose_category">ជ្រើសរើសប្រភេទ</string>
+    <string name="price_usd">តម្លៃ (ដុល្លារ)</string>
+    <string name="unit">ឯកតា</string>
+    <string name="quantity_available">បរិមាណដែលមាន</string>
+    <string name="quantity_hint">ឧ. 120</string>
+    <string name="in_unit">គិតជា %1$s</string>
+    <string name="province">ខេត្ត</string>
+    <string name="choose_province">ជ្រើសរើសខេត្ត</string>
+    <string name="description_optional">ការពិពណ៌នា (មិនបង្ខំ)</string>
+    <string name="description_hint">ភាពស្រស់ ថ្ងៃប្រមូលផល របៀបដាំ…</string>
+    <string name="publish_product">ដាក់លក់ផលិតផល</string>
+    <string name="uploading_photos">កំពុងបង្ហោះរូបថត… សូមរង់ចាំ</string>
+    <string name="uploading_new_photos">កំពុងបង្ហោះរូបថតថ្មី… សូមរង់ចាំ</string>
+    <string name="changes_saved">បានរក្សាទុកការកែប្រែ</string>
+    <string name="save_changes">រក្សាទុកការកែប្រែ</string>
+
+    <!-- My products -->
+    <string name="products_posted">បានដាក់លក់ %1$d ផលិតផល</string>
+    <string name="delete_product_title">លុបផលិតផលនេះ?</string>
+    <string name="delete_product_text">អ្នកទិញនឹងលែងឃើញ \"%1$s\" ទៀតហើយ។ មិនអាចត្រឡប់វិញបានទេ។</string>
+    <string name="keep_product">រក្សាទុក</string>
+    <string name="edit">កែប្រែ</string>
+    <string name="no_products_title">មិនទាន់មានផលិតផល</string>
+    <string name="no_products_text">ដាក់លក់ផលដំណាំដំបូងរបស់អ្នក ដើម្បីឱ្យអ្នកទិញរកឃើញ។</string>
+
+    <!-- Product published -->
+    <string name="product_live">ផលិតផលរបស់អ្នកត្រូវបានដាក់លក់ហើយ!</string>
+    <string name="product_live_text">ឥឡូវអ្នកទិញអាចរកឃើញវានៅទំព័រដើម ហើយទាក់ទងអ្នកតាមការជជែក ឬទូរស័ព្ទ។</string>
+    <string name="view_my_products">មើលផលិតផលរបស់ខ្ញុំ</string>
+    <string name="post_another">ដាក់លក់ផលិតផលមួយទៀត</string>
+    <string name="back_to_sell">ត្រឡប់ទៅលក់</string>
+
+    <!-- Edit profile -->
+    <string name="uploading">កំពុងបង្ហោះ…</string>
+    <string name="change_photo">ប្តូររូបថត</string>
+    <string name="full_name_hint">បញ្ចូលឈ្មោះពេញរបស់អ្នក</string>
+    <string name="email_address">អាសយដ្ឋានអ៊ីមែល</string>
+    <string name="email_cant_change">មិនអាចប្តូរអ៊ីមែលបានទេ។</string>
+    <string name="phone_hint">ឧ. 012 345 678</string>
+    <string name="buyers_call_you">អ្នកទិញនឹងហៅមកអ្នកតាមលេខនេះ។</string>
+    <string name="location">ទីតាំង</string>
+    <string name="location_hint">ឧ. ភ្នំពេញ</string>
+    <string name="location_helper">ខេត្ត ឬក្រុងរបស់អ្នក។</string>
+
+    <!-- Switch role -->
+    <string name="switch_role_title">គណនីតែមួយ។ ពីររបៀបក្នុងការភ្ជាប់។</string>
+    <string name="switch_role_text">ប្រើតួនាទីកសិករ និងអ្នកទិញក្នុងគណនីតែមួយ។ គណនី ផលិតផល និងការជជែករបស់អ្នកនៅដដែល។</string>
+    <string name="farmer_role_desc">ដាក់លក់ និងគ្រប់គ្រងផលដំណាំរបស់អ្នក</string>
+    <string name="buyer_role_desc">មើលផលិតផល និងទាក់ទងកសិករ</string>
+    <string name="not_activated">មិនទាន់បើក</string>
+    <string name="using_this_role">អ្នកកំពុងប្រើតួនាទីនេះ។</string>
+    <string name="switch_to">ប្តូរទៅ %1$s</string>
+    <string name="activate_role">បើក %1$s</string>
+    <string name="farmer_needs_phone">កសិករត្រូវការលេខទូរស័ព្ទ ដើម្បីឱ្យអ្នកទិញអាចហៅបាន។</string>
+
+    <!-- Help -->
+    <string name="faq">សំណួរញឹកញាប់</string>
+    <string name="faq1_q">តើខ្ញុំដាក់លក់ផលិតផលដោយរបៀបណា?</string>
+    <string name="faq1_a">ប្តូរទៅតួនាទីកសិករនៅក្នុងគណនី បន្ទាប់មកចុចប៊ូតុងលក់ពណ៌បៃតង ហើយជ្រើសរើស ដាក់លក់ផលិតផលថ្មី។</string>
+    <string name="faq2_q">តើខ្ញុំទាក់ទងកសិករដោយរបៀបណា?</string>
+    <string name="faq2_a">បើកផលិតផល ឬគណនីកសិករ បន្ទាប់មកចុច ជជែក ដើម្បីផ្ញើសារ ឬ ហៅ ដើម្បីទូរស័ព្ទ។ អ្នកត្រូវចូលគណនីដើម្បីជជែក។</string>
+    <string name="faq3_q">តើខ្ញុំអាចជាកសិករ និងអ្នកទិញបានទេ?</string>
+    <string name="faq3_a">បាន។ គណនីតែមួយអាចប្រើតួនាទីទាំងពីរ។ ចូលទៅ គណនី → ប្តូរតួនាទី ដើម្បីបើក ឬប្តូរ។</string>
+    <string name="faq4_q">តើខ្ញុំបង់ប្រាក់ និងទទួលទំនិញដោយរបៀបណា?</string>
+    <string name="faq4_a">Phsar-Agri មិនដោះស្រាយការបង់ប្រាក់ ឬការដឹកជញ្ជូនទេ។ អ្នកទិញ និងកសិករព្រមព្រៀងគ្នាដោយផ្ទាល់។</string>
+    <string name="faq5_q">តើតម្លៃទីផ្សារជាតម្លៃផ្លូវការទេ?</string>
+    <string name="faq5_a">ទេ។ តម្លៃទីផ្សារក្នុងកម្មវិធីនេះជាទិន្នន័យគំរូសម្រាប់បង្ហាញ មិនមែនតម្លៃផ្លូវការទេ។</string>
+    <string name="reviews_users_note">ការវាយតម្លៃមកពីអ្នកប្រើកម្មវិធី ហើយមិនមែនជាការទិញដែលបានផ្ទៀងផ្ទាត់ទេ។</string>
+    <string name="version_label">Phsar-Agri · កំណែ 1.0</string>
+    <string name="still_need_help">នៅត្រូវការជំនួយទៀតឬ?</string>
+    <string name="send_us_message">ផ្ញើសារមកយើង</string>
+    <string name="no_email_app">រកមិនឃើញកម្មវិធីអ៊ីមែលនៅលើទូរស័ព្ទនេះទេ។</string>
+    <string name="hide_answer">លាក់ចម្លើយ</string>
+    <string name="show_answer">បង្ហាញចម្លើយ</string>
+    <!-- Log out dialog -->
+    <string name="logout_title">ចាកចេញ?</string>
+    <string name="logout_text">អ្នកអាចចូលគណនីវិញបានគ្រប់ពេល។</string>
+    <!-- Verify email -->
+    <string name="email_confirmed">បានបញ្ជាក់អ៊ីមែលហើយ</string>
+    <string name="check_inbox">សូមពិនិត្យប្រអប់សំបុត្ររបស់អ្នក</string>
+    <string name="verify_sent_before">យើងបានផ្ញើតំណភ្ជាប់ទៅ</string>
+    <string name="verify_sent_after">។ សូមបើកវា ដើម្បីបញ្ជាក់អ៊ីមែល រួចត្រឡប់មកទីនេះវិញ។</string>
+    <string name="waiting_confirmation">កំពុងរង់ចាំការបញ្ជាក់…</string>
+    <string name="open_email_app">បើកកម្មវិធីអ៊ីមែល</string>
+    <string name="resend_email_in">ផ្ញើអ៊ីមែលម្តងទៀតក្នុង %1$d វិនាទី</string>
+    <string name="resend_email">ផ្ញើអ៊ីមែលម្តងទៀត</string>
+    <string name="check_spam">រកមិនឃើញ? សូមពិនិត្យថត Spam។</string>
+    <string name="wrong_email_logout">អ៊ីមែលខុស? ចាកចេញ</string>
+
+    <!-- Complete profile -->
+    <string name="complete_profile_title">បំពេញព័ត៌មានគណនី</string>
+    <string name="complete_profile_subtitle">ព័ត៌មានបន្តិចបន្តួចទៀត ដើម្បីបញ្ចប់គណនីរបស់អ្នក។</string>
+    <string name="buyer_subtitle_long">ទិញដំណាំស្រស់ៗពីកសិករ</string>
+    <string name="add_role_later">អ្នកអាចបន្ថែមតួនាទីមួយទៀតនៅពេលក្រោយ ក្នុងគណនី។</string>
+    <string name="cancel_and_logout">បោះបង់ និងចាកចេញ</string>
+    <!-- Categories (display only) -->
+    <string name="cat_vegetables">បន្លែ</string>
+    <string name="cat_fruits">ផ្លែឈើ</string>
+    <string name="cat_rice">អង្ករ</string>
+    <string name="cat_grains">គ្រាប់ធញ្ញជាតិ</string>
+    <string name="cat_herbs">ឱសថ និងគ្រឿងទេស</string>
+    <string name="cat_others">ផ្សេងៗ</string>
+    <!-- Delete message -->
+    <string name="delete_message_title">លុបសារ?</string>
+    <string name="delete_message_text">សារនេះនឹងត្រូវលុបសម្រាប់អ្នកទាំងពីរ។</string>
+    <!-- Chat photos -->
+    <string name="photo_label">📷 រូបថត</string>
+    <string name="sending_photo">កំពុងផ្ញើរូបថត…</string>
+    <string name="send_photo">ផ្ញើរូបថត</string>
+    <string name="close">បិទ</string>>
+    <!-- Price history -->
+    <string name="price_history">ប្រវត្តិតម្លៃ</string>
+    <string name="price_history_empty">មិនទាន់មានប្រវត្តិតម្លៃនៅឡើយទេ។</string>
+    <string name="price_up">ឡើង %1$d%% ក្នុងរយៈពេល %2$d ខែ</string>
+    <string name="price_down">ចុះ %1$d%% ក្នុងរយៈពេល %2$d ខែ</string>
+    <string name="price_same">មិនប្រែប្រួលក្នុងរយៈពេល %d ខែ</string>
+    <string name="price_lowest">ទាបបំផុត</string>
+    <string name="price_highest">ខ្ពស់បំផុត</string>
+    <string name="price_history_note">តម្លៃទាបបំផុត និងខ្ពស់បំផុតក្នុងមួយ %s ប្រចាំខែ (ទិន្នន័យគំរូ)។ ខ្សែកណ្ដាលគឺតម្លៃមធ្យម។</string>
+    <string name="tap_for_history">ចុចលើដំណាំ ដើម្បីមើលប្រវត្តិតម្លៃ។</string>
+    <string name="logged_out">អ្នកបានចាកចេញហើយ។</string>
+</resources>

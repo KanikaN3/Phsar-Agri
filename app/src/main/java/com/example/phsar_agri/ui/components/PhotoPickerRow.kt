@@ -1,5 +1,7 @@
 package com.example.phsar_agri.ui.components
 
+// Allows users to select and remove photos.
+
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

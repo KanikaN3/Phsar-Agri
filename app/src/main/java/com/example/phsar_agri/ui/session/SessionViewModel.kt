@@ -1,4 +1,6 @@
 package com.example.phsar_agri.ui.session
+// Manages the current user's session and role.
+
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

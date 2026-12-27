@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -79,10 +80,15 @@ fun ProductPublishedScreen(
             )
         }
         Spacer(Modifier.height(20.dp))
-        Text("Your product is live!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+        Text(
+            stringResource(R.string.product_live),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center
+        )
         Spacer(Modifier.height(6.dp))
         Text(
-            "Buyers can now find it on Home and contact you by chat or phone.",
+            stringResource(R.string.product_live_text),
             style = MaterialTheme.typography.bodyMedium,
             color = TextSecondary,
             textAlign = TextAlign.Center
@@ -92,10 +98,10 @@ fun ProductPublishedScreen(
         crop?.let { ProductSummaryCard(it) }
 
         Spacer(Modifier.height(24.dp))
-        PrimaryButton(text = "View My Products", onClick = onMyProducts)
+        PrimaryButton(text = stringResource(R.string.view_my_products), onClick = onMyProducts)
         Spacer(Modifier.height(10.dp))
-        SecondaryButton(text = "Post another product", onClick = onPostAnother)
-        TextButton(onClick = onBackToSell) { Text("Back to Sell") }
+        SecondaryButton(text = stringResource(R.string.post_another), onClick = onPostAnother)
+        TextButton(onClick = onBackToSell) { Text(stringResource(R.string.back_to_sell)) }
     }
 }
 

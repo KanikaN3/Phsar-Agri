@@ -1,10 +1,11 @@
 package com.example.phsar_agri.ui.components
-
+// Displays a crop product in a grid card.
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,7 +26,7 @@ import com.example.phsar_agri.ui.theme.BorderLight
 import com.example.phsar_agri.ui.theme.SurfaceWhite
 import com.example.phsar_agri.ui.theme.TextSecondary
 
-/** Product card used in 2-column grids (Farmer profile). */
+/** Product card used in 2-column grids (Farmer profile). Same photo shape as the Home cards. */
 @Composable
 fun ProductGridCard(
     crop: Crop,
@@ -40,13 +41,14 @@ fun ProductGridCard(
             .border(1.dp, BorderLight, RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
     ) {
+        // Cloudinary cuts a 3:2 copy that matches this box, keeping the main object in view
         AsyncImage(
-            model = crop.imageUrls.firstOrNull()?.let { cloudinaryThumbnail(it, 240.dp) },
+            model = crop.imageUrls.firstOrNull()?.let { cloudinaryThumbnail(it, 240.dp, ratio = 1.5f) },
             contentDescription = crop.name,
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(110.dp)
+                .aspectRatio(1.5f)
                 .background(AccentSurface)
         )
         Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {

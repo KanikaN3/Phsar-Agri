@@ -1,7 +1,6 @@
 package com.example.phsar_agri.ui.screens.home
 
 import android.content.Intent
-import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,6 +34,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -52,6 +58,8 @@ import coil3.compose.AsyncImage
 import com.example.phsar_agri.R
 import com.example.phsar_agri.data.model.Crop
 import com.example.phsar_agri.data.model.User
+import com.example.phsar_agri.ui.components.AppMessages
+import com.example.phsar_agri.ui.components.FullPhoto
 import com.example.phsar_agri.ui.components.PrimaryButton
 import com.example.phsar_agri.ui.components.UserAvatar
 import com.example.phsar_agri.ui.components.priceLabel
@@ -83,9 +91,13 @@ fun ProductDetailsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back")
+                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
             }
-            Text("Product details", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.product_details),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold
+            )
         }
 
         val crop = uiState.crop
@@ -102,13 +114,13 @@ fun ProductDetailsScreen(
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
-                    uiState.errorMessage ?: "Something went wrong.",
+                    uiState.errorMessage ?: stringResource(R.string.something_wrong),
                     style = MaterialTheme.typography.bodyLarge,
                     color = TextSecondary,
                     textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(16.dp))
-                PrimaryButton(text = "Go back", onClick = onBack)
+                PrimaryButton(text = stringResource(R.string.go_back), onClick = onBack)
             }
 
             else -> Column(
@@ -130,12 +142,12 @@ fun ProductDetailsScreen(
 
                 if (uiState.isOwner) {
                     Text(
-                        "This is your listing. Buyers see Chat and Call buttons here.",
+                        stringResource(R.string.own_listing_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )
                     Spacer(Modifier.height(10.dp))
-                    PrimaryButton(text = "Edit product", onClick = { onEdit(crop.cropId) })
+                    PrimaryButton(text = stringResource(R.string.edit_product), onClick = { onEdit(crop.cropId) })
                 } else {
                     ContactButtons(
                         phone = uiState.farmer?.phoneNumber.orEmpty(),
@@ -143,7 +155,7 @@ fun ProductDetailsScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "Contact the farmer directly to agree on quantity, price and pickup. Payment is not made in the app.",
+                        stringResource(R.string.contact_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )
@@ -154,11 +166,12 @@ fun ProductDetailsScreen(
     }
 }
 
-/** Swipe left/right through the product photos. */
+/** Swipe left/right through the product photos. Tap a photo to see it full screen. */
 @Composable
 private fun PhotoPager(crop: Crop) {
     val photos = crop.imageUrls
     val pagerState = rememberPagerState { photos.size.coerceAtLeast(1) }
+    var viewerStart by rememberSaveable { mutableIntStateOf(-1) }   // -1 = full-screen viewer closed
 
     Box(
         modifier = Modifier
@@ -169,11 +182,13 @@ private fun PhotoPager(crop: Crop) {
     ) {
         if (photos.isNotEmpty()) {
             HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-                AsyncImage(
-                    model = photos[page],
+                // Whole photo shown, blurred copy fills the empty space
+                FullPhoto(
+                    url = photos[page],
                     contentDescription = crop.name,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clickable { viewerStart = page }
                 )
             }
         }
@@ -199,6 +214,70 @@ private fun PhotoPager(crop: Crop) {
             }
         }
     }
+
+    if (viewerStart >= 0 && photos.isNotEmpty()) {
+        PhotoViewer(
+            photos = photos,
+            startPage = viewerStart.coerceIn(0, photos.lastIndex),
+            description = crop.name,
+            onClose = { viewerStart = -1 }
+        )
+    }
+}
+
+/** Full-screen black viewer: the WHOLE photo is shown (nothing cut off). Swipe for the next one. */
+@Composable
+private fun PhotoViewer(photos: List<String>, startPage: Int, description: String, onClose: () -> Unit) {
+    Dialog(
+        onDismissRequest = onClose,
+        properties = DialogProperties(usePlatformDefaultWidth = false)   // use the whole screen
+    ) {
+        val pagerState = rememberPagerState(initialPage = startPage) { photos.size }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Color.Black)
+        ) {
+            HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
+                AsyncImage(
+                    model = photos[page],
+                    contentDescription = description,
+                    contentScale = ContentScale.Fit,   // Fit = show the full photo
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+
+            // Top: "2 / 3" on the left, close button on the right
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    if (photos.size > 1) "${pagerState.currentPage + 1} / ${photos.size}" else "",
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 12.dp)
+                )
+                IconButton(
+                    onClick = onClose,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.4f))
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_close),
+                        contentDescription = stringResource(R.string.close),
+                        tint = Color.White
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -213,7 +292,7 @@ private fun ProductInfo(crop: Crop) {
             modifier = Modifier.weight(1f)
         )
         Text(
-            if (available) "Available" else "Sold out",
+            if (available) stringResource(R.string.available) else stringResource(R.string.sold_out),
             style = MaterialTheme.typography.bodySmall,
             color = if (available) TextSecondary else MaterialTheme.colorScheme.error
         )
@@ -260,7 +339,7 @@ private fun FarmerCard(crop: Crop, farmer: User?, onViewFarmer: () -> Unit) {
         )
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text("Sold by", style = MaterialTheme.typography.bodySmall, color = TextTertiary)
+            Text(stringResource(R.string.sold_by), style = MaterialTheme.typography.bodySmall, color = TextTertiary)
             Text(
                 name,
                 style = MaterialTheme.typography.titleMedium,
@@ -268,11 +347,15 @@ private fun FarmerCard(crop: Crop, farmer: User?, onViewFarmer: () -> Unit) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text("Farmer · $province", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+            Text(
+                stringResource(R.string.farmer_province, province),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextSecondary
+            )
         }
         Icon(
             painterResource(R.drawable.ic_chevron_right),
-            contentDescription = "View farmer profile",
+            contentDescription = stringResource(R.string.view_farmer_profile),
             tint = TextTertiary
         )
     }
@@ -281,6 +364,7 @@ private fun FarmerCard(crop: Crop, farmer: User?, onViewFarmer: () -> Unit) {
 @Composable
 private fun ContactButtons(phone: String, onChat: () -> Unit) {
     val context = LocalContext.current
+    val noPhoneText = stringResource(R.string.no_phone)
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         // Chat (green button, white icon)
         Button(
@@ -296,14 +380,14 @@ private fun ContactButtons(phone: String, onChat: () -> Unit) {
                 modifier = Modifier.size(20.dp)
             )
             Spacer(Modifier.width(8.dp))
-            Text("Chat", fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.nav_chat), fontWeight = FontWeight.SemiBold)
         }
 
         // Call (white button, green icon)
         OutlinedButton(
             onClick = {
                 if (phone.isBlank()) {
-                    Toast.makeText(context, "This farmer has no phone number yet.", Toast.LENGTH_SHORT).show()
+                    AppMessages.warning(noPhoneText)   // yellow pop-up
                 } else {
                     // Opens the phone's dialer with the number filled in (no permission needed)
                     context.startActivity(Intent(Intent.ACTION_DIAL, "tel:$phone".toUri()))
@@ -322,7 +406,7 @@ private fun ContactButtons(phone: String, onChat: () -> Unit) {
                 modifier = Modifier.size(20.dp)
             )
             Spacer(Modifier.width(8.dp))
-            Text("Call", fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.call), fontWeight = FontWeight.SemiBold)
         }
     }
 }

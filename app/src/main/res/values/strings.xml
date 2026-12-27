@@ -1,3 +1,306 @@
 <resources>
-    <string name="app_name">Phsar-Agri</string>
+    <string name="app_name" translatable="false">Phsar-Agri</string>
+    <!-- Language -->
+    <string name="language">Language</string>
+
+    <!-- Log in -->
+    <string name="welcome_back">Welcome Back</string>
+    <string name="login_subtitle">Log in to your account</string>
+    <string name="email_or_phone">Email or phone number</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="log_in">Log in</string>
+    <string name="logging_in">Logging in…</string>
+    <string name="continue_text">Continue</string>
+    <string name="sending_code">Sending code…</string>
+    <string name="phone_code_hint">We\'ll send a 6-digit code to this number.</string>
+    <string name="enter_code_sent_to">Enter the 6-digit code we sent to %1$s.</string>
+    <string name="six_digit_code">6-digit code</string>
+    <string name="verify">Verify</string>
+    <string name="checking">Checking…</string>
+    <string name="change_number">Change number</string>
+    <string name="resend_code">Resend code</string>
+    <string name="resend_in">Resend in %1$ds</string>
+    <string name="no_account">Don\'t have an account?</string>
+    <string name="sign_up">Sign up</string>
+    <string name="continue_as_guest">Continue as guest</string>
+    <!-- Bottom bar -->
+    <string name="nav_home">Home</string>
+    <string name="nav_market_prices">Market Prices</string>
+    <string name="nav_sell">Sell</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_profile">Profile</string>
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="phone_label">Phone: %1$s</string>
+    <string name="not_added">Not added</string>
+    <string name="current_role">Current Role</string>
+    <string name="switch_role">Switch Role</string>
+    <string name="role_farmer">Farmer</string>
+    <string name="role_buyer">Buyer</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="my_public_profile">My public profile</string>
+    <string name="help_support">Help &amp; support</string>
+    <string name="log_out">Log out</string>
+    <!-- Register -->
+    <string name="register_title">Register</string>
+    <string name="register_subtitle">Create your new account</string>
+    <string name="i_want_to">I want to</string>
+    <string name="farmer_subtitle">Sell my crops</string>
+    <string name="buyer_subtitle">Buy fresh crops</string>
+    <string name="full_name">Full name</string>
+    <string name="phone_number">Phone number</string>
+    <string name="phone_number_optional">Phone number (optional)</string>
+    <string name="password_min">Password (at least 6 characters)</string>
+    <string name="creating_account">Creating account…</string>
+    <string name="send_code">Send code</string>
+    <string name="email_link_hint">We\'ll send a link to your email to confirm it.</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="or_continue_with">Or continue with</string>
+    <!-- Home -->
+    <string name="search_products">Search products or location</string>
+    <string name="clear_search">Clear search</string>
+    <string name="filter_products">Filter products</string>
+    <string name="category_all">All</string>
+    <string name="explore_products">Explore products</string>
+    <string name="listing_one">1 listing</string>
+    <string name="listings_count">%1$d listings</string>
+    <string name="filter_on_one">1 filter on</string>
+    <string name="filters_on_count">%1$d filters on</string>
+    <string name="clear_all">Clear all</string>
+    <string name="no_products_yet">No products yet. Check back soon!</string>
+    <string name="no_products_match">No products match your search or filters.</string>
+    <string name="products_footer">Products from all farmers across Cambodia.</string>
+    <string name="banner_title">Fresh Crops Directly from Farmers</string>
+    <string name="banner_subtitle">Support local Cambodian growers and get fair prices</string>
+
+    <!-- Market Prices -->
+    <string name="market_subtitle">Check typical crop prices before you buy or sell.</string>
+    <string name="search_crop">Search crop</string>
+    <string name="market_region">🇰🇭  Cambodia  •  USD / kg</string>
+    <string name="market_sample_note">Typical price ranges · Sample data, not official prices</string>
+    <string name="no_prices_yet">No prices yet.</string>
+    <string name="no_crop_matches">No crop matches \"%1$s\".</string>
+    <string name="crops">Crops</string>
+    <string name="price_range">Price range</string>
+    <string name="market_footer">Real prices change with quality, season and location. Always confirm the final price with the farmer.</string>
+    <string name="updated_on">Updated %1$s</string>
+    <string name="per_unit">per %1$s</string>
+
+    <!-- Product details -->
+    <string name="back">Back</string>
+    <string name="product_details">Product details</string>
+    <string name="something_wrong">Something went wrong.</string>
+    <string name="go_back">Go back</string>
+    <string name="own_listing_note">This is your listing. Buyers see Chat and Call buttons here.</string>
+    <string name="edit_product">Edit product</string>
+    <string name="contact_note">Contact the farmer directly to agree on quantity, price and pickup. Payment is not made in the app.</string>
+    <string name="available">Available</string>
+    <string name="sold_out">Sold out</string>
+    <string name="sold_by">Sold by</string>
+    <string name="farmer_province">Farmer · %1$s</string>
+    <string name="view_farmer_profile">View farmer profile</string>
+    <string name="call">Call</string>
+    <string name="no_phone">This farmer has no phone number yet.</string>
+
+    <!-- Chat (guest) -->
+    <string name="your_messages">Your messages</string>
+    <string name="chat_login_message">Log in to chat with farmers and buyers.</string>
+    <string name="create_an_account">Create an account</string>
+    <!-- Chat -->
+    <string name="search_conversations">Search conversations</string>
+    <string name="no_conversations">No conversations yet.\nWhen you chat with a farmer or a buyer, it shows here.</string>
+    <string name="no_conversation_matches">No conversation matches \"%1$s\".</string>
+    <string name="user_fallback">User</string>
+    <string name="you_prefix">You: %1$s</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="could_not_open_chat">Could not open the chat.</string>
+    <string name="no_messages_yet">No messages yet.\nAsk about the price, quantity or pickup.</string>
+    <string name="sending">Sending…</string>
+    <string name="write_message">Write a message…</string>
+    <string name="send">Send</string>
+    <string name="cambodia">Cambodia</string>
+
+    <!-- Farmer profile -->
+    <string name="farmer_profile">Farmer profile</string>
+    <string name="products">Products</string>
+    <string name="no_products_now">No products right now.</string>
+    <string name="on_since">On Phsar-Agri since %1$s</string>
+    <string name="how_buyers_see">This is how buyers see your profile.</string>
+    <string name="reviews">Reviews</string>
+    <string name="no_reviews_yet">No reviews yet.</string>
+    <string name="review_one">1 review</string>
+    <string name="reviews_count">%1$d reviews</string>
+    <string name="edit_your_review">Edit your review</string>
+    <string name="write_a_review">Write a review</string>
+    <string name="reviews_not_verified">Reviews are not verified purchases.</string>
+
+    <!-- Write review -->
+    <string name="review_updated">Review updated</string>
+    <string name="thanks_review">Thanks for your review!</string>
+    <string name="review_deleted">Review deleted</string>
+    <string name="share_experience">Share your experience with this farmer.</string>
+    <string name="your_rating">Your rating</string>
+    <string name="your_review_optional">Your review (optional)</string>
+    <string name="review_placeholder">Tell others about product quality, communication and your experience.</string>
+    <string name="review_rules">Keep reviews honest and respectful. Your name will appear with your review. Reviews are not verified purchases.</string>
+    <string name="saving">Saving…</string>
+    <string name="update_review">Update review</string>
+    <string name="submit_review">Submit review</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_my_review">Delete my review</string>
+    <string name="delete_review_title">Delete your review?</string>
+    <string name="delete_review_text">Your stars and comment will be removed from this farmer\'s profile.</string>
+    <string name="delete">Delete</string>
+    <string name="keep_review">Keep review</string>
+    <string name="stars_cd">%1$d stars</string>
+    <string name="rating_poor">Poor</string>
+    <string name="rating_fair">Fair</string>
+    <string name="rating_good">Good</string>
+    <string name="rating_very_good">Very good</string>
+    <string name="rating_excellent">Excellent</string>
+    <string name="tap_to_rate">Tap a star to rate</string>
+    <!-- Sell -->
+    <string name="sell_headline">Your harvest, connected to buyers</string>
+    <string name="sell_subtitle">Post your products and manage your listings in one place.</string>
+    <string name="share_next_harvest">Share your next harvest</string>
+    <string name="share_next_harvest_text">Add photos, a price and the quantity you have. Buyers can find it right away.</string>
+    <string name="post_new_product">Post New Product</string>
+    <string name="my_products">My Products</string>
+    <string name="my_products_text">View, edit or delete the products you have posted.</string>
+    <string name="buyers_contact_you">Buyers contact you directly by chat or phone.</string>
+
+    <!-- Post / edit product -->
+    <string name="post_subtitle">Share your harvest with buyers across Cambodia.</string>
+    <string name="photos">Photos</string>
+    <string name="photos_hint">Add up to %1$d photos. The first photo is the cover.</string>
+    <string name="photos_count">Photos (%1$d/%2$d)</string>
+    <string name="product_name">Product name</string>
+    <string name="product_name_hint">e.g. Fresh tomatoes</string>
+    <string name="category">Category</string>
+    <string name="choose_category">Choose a category</string>
+    <string name="price_usd">Price (USD)</string>
+    <string name="unit">Unit</string>
+    <string name="quantity_available">Quantity available</string>
+    <string name="quantity_hint">e.g. 120</string>
+    <string name="in_unit">In %1$s</string>
+    <string name="province">Province</string>
+    <string name="choose_province">Choose a province</string>
+    <string name="description_optional">Description (optional)</string>
+    <string name="description_hint">Freshness, harvest date, how you grow it…</string>
+    <string name="publish_product">Publish product</string>
+    <string name="uploading_photos">Uploading photos… please wait</string>
+    <string name="uploading_new_photos">Uploading new photos… please wait</string>
+    <string name="changes_saved">Changes saved</string>
+    <string name="save_changes">Save changes</string>
+
+    <!-- My products -->
+    <string name="products_posted">%1$d product(s) posted</string>
+    <string name="delete_product_title">Delete this product?</string>
+    <string name="delete_product_text">Buyers will no longer see \"%1$s\". This can\'t be undone.</string>
+    <string name="keep_product">Keep product</string>
+    <string name="edit">Edit</string>
+    <string name="no_products_title">No products yet</string>
+    <string name="no_products_text">Post your first harvest so buyers can find it.</string>
+
+    <!-- Product published -->
+    <string name="product_live">Your product is live!</string>
+    <string name="product_live_text">Buyers can now find it on Home and contact you by chat or phone.</string>
+    <string name="view_my_products">View My Products</string>
+    <string name="post_another">Post another product</string>
+    <string name="back_to_sell">Back to Sell</string>
+
+    <!-- Edit profile -->
+    <string name="uploading">Uploading…</string>
+    <string name="change_photo">Change photo</string>
+    <string name="full_name_hint">Enter your full name</string>
+    <string name="email_address">Email address</string>
+    <string name="email_cant_change">Email can\'t be changed.</string>
+    <string name="phone_hint">e.g. 012 345 678</string>
+    <string name="buyers_call_you">Buyers call you using this number.</string>
+    <string name="location">Location</string>
+    <string name="location_hint">e.g. Phnom Penh</string>
+    <string name="location_helper">Your province or city.</string>
+
+    <!-- Switch role -->
+    <string name="switch_role_title">One account. Two ways to connect.</string>
+    <string name="switch_role_text">Use Farmer and Buyer with the same account. Your profile, products and chats stay the same.</string>
+    <string name="farmer_role_desc">Post and manage your harvest listings</string>
+    <string name="buyer_role_desc">Browse products and contact farmers</string>
+    <string name="not_activated">Not activated</string>
+    <string name="using_this_role">You are using this role now.</string>
+    <string name="switch_to">Switch to %1$s</string>
+    <string name="activate_role">Activate %1$s</string>
+    <string name="farmer_needs_phone">Farmers need a phone number so buyers can call you.</string>
+
+    <!-- Help -->
+    <string name="faq">FAQ</string>
+    <string name="faq1_q">How do I post a product?</string>
+    <string name="faq1_a">Switch to the Farmer role in Profile, then tap the green Sell button and choose Post New Product.</string>
+    <string name="faq2_q">How do I contact a farmer?</string>
+    <string name="faq2_a">Open a product or the farmer\'s profile, then tap Chat to send a message or Call to phone them. You need to log in to chat.</string>
+    <string name="faq3_q">Can I be a farmer and a buyer?</string>
+    <string name="faq3_a">Yes. One account can use both roles. Go to Profile → Switch Role to activate or switch.</string>
+    <string name="faq4_q">How do I pay and get my products?</string>
+    <string name="faq4_a">Phsar-Agri does not handle payments or delivery. Buyers and farmers agree on payment and delivery directly.</string>
+    <string name="faq5_q">Are the market prices official?</string>
+    <string name="faq5_a">No. Market prices in this app are sample reference data for demonstration, not official prices.</string>
+    <string name="reviews_users_note">Ratings and reviews come from app users and are not verified purchases.</string>
+    <string name="version_label">Phsar-Agri · version 1.0</string>
+    <string name="still_need_help">Still need help?</string>
+    <string name="send_us_message">Send us a message</string>
+
+    <string name="no_email_app">No email app found on this phone.</string>
+    <string name="hide_answer">Hide answer</string>
+    <string name="show_answer">Show answer</string>
+    <!-- Log out dialog -->
+    <string name="logout_title">Log out?</string>
+    <string name="logout_text">You can log in again anytime.</string>
+
+    <!-- Verify email -->
+    <string name="email_confirmed">Email confirmed</string>
+    <string name="check_inbox">Check your inbox</string>
+    <string name="verify_sent_before">We sent a link to</string>
+    <string name="verify_sent_after">. Open it to confirm your email, then come back here.</string>
+    <string name="waiting_confirmation">Waiting for confirmation…</string>
+    <string name="open_email_app">Open email app</string>
+    <string name="resend_email_in">Resend email in %1$ds</string>
+    <string name="resend_email">Resend email</string>
+    <string name="check_spam">Can\'t find it? Check your Spam folder.</string>
+    <string name="wrong_email_logout">Wrong email? Log out</string>
+
+    <!-- Complete profile -->
+    <string name="complete_profile_title">Complete your profile</string>
+    <string name="complete_profile_subtitle">Just a few details to finish your account.</string>
+    <string name="buyer_subtitle_long">Buy fresh crops from farmers</string>
+    <string name="add_role_later">You can add the other role later in Profile.</string>
+    <string name="cancel_and_logout">Cancel and log out</string>
+    <!-- Categories (display only) -->
+    <string name="cat_vegetables">Vegetables</string>
+    <string name="cat_fruits">Fruits</string>
+    <string name="cat_rice">Rice</string>
+    <string name="cat_grains">Grains</string>
+    <string name="cat_herbs">Herbs</string>
+    <string name="cat_others">Others</string>
+    <!-- Delete message -->
+    <string name="delete_message_title">Delete message?</string>
+    <string name="delete_message_text">This message will be deleted for both of you.</string>
+    <!-- Chat photos -->
+    <string name="photo_label">📷 Photo</string>
+    <string name="sending_photo">Sending photo…</string>
+    <string name="send_photo">Send photo</string>
+    <string name="close">Close</string>
+
+    <!-- Price history -->
+    <string name="price_history">Price history</string>
+    <string name="price_history_empty">No price history yet.</string>
+    <string name="price_up">Up %1$d%% in %2$d months</string>
+    <string name="price_down">Down %1$d%% in %2$d months</string>
+    <string name="price_same">No change in %d months</string>
+    <string name="price_lowest">Lowest</string>
+    <string name="price_highest">Highest</string>
+    <string name="price_history_note">Lowest and highest price per %s each month (sample data). The line is the average.</string>
+    <string name="tap_for_history">Tap a crop to see its price history.</string>
+    <string name="logged_out">You have logged out.</string>
 </resources>

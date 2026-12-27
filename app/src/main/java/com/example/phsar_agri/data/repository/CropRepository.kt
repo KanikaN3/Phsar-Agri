@@ -1,5 +1,5 @@
 package com.example.phsar_agri.data.repository
-
+// Handles crop product operations with Firestore.
 import android.content.Context
 import android.net.Uri
 import com.example.phsar_agri.data.model.Crop

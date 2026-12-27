@@ -14,3 +14,6 @@ val BorderLight    = Color(0xFFE2E8E1)  // border
 val ImageOverlay   = Color(0xFF1B5E20)  // dark green on banner images
 val OnImageOverlay = Color(0xFFE8F5E9)  // text on banner images
 val ErrorRed       = Color(0xFFC62828)  // delete buttons, errors
+val StarYellow = Color(0xFFFFB800)   // filled review star
+val StarEmpty = Color(0xFFD9DED9)    // empty review star (light grey)
+val WarningAmber = Color(0xFFB26A00)   // warning / tip text (dark yellow, easy to read)

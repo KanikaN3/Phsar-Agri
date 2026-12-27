@@ -1,5 +1,5 @@
 package com.example.phsar_agri.data.model
-
+//// Defines the data structure of a crop product.
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.ServerTimestamp
 

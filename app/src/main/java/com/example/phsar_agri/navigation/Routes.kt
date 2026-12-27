@@ -7,12 +7,16 @@ object Routes {
     const val SELL = "sell"
     const val CHAT = "chat"
     const val PROFILE = "profile"
-    const val LOGIN = "login"
-    const val REGISTER = "register"
     const val SWITCH_ROLE = "switch_role"
     const val EDIT_PROFILE = "edit_profile"
     const val LANGUAGE = "language"
     const val HELP = "help"
+
+    // Log in / sign up
+    const val LOGIN = "login"                       // email or phone number + Google
+    const val REGISTER = "register"                 // create account with email + role
+    const val VERIFY_EMAIL = "verify_email"         // "Check your inbox"
+    const val COMPLETE_PROFILE = "complete_profile" // first time with Google/phone
 
     // Sell
     const val POST_PRODUCT = "post_product"
@@ -28,7 +32,11 @@ object Routes {
     const val FARMER_PROFILE = "farmer_profile/{farmerId}"
     fun farmerProfile(farmerId: String) = "farmer_profile/$farmerId"
 
-    // Chat: one conversation with another user
+    // Chat
     const val CONVERSATION = "conversation/{otherUserId}"
     fun conversation(otherUserId: String) = "conversation/$otherUserId"
+
+    // Reviews
+    const val WRITE_REVIEW = "write_review/{farmerId}"
+    fun writeReview(farmerId: String) = "write_review/$farmerId"
 }

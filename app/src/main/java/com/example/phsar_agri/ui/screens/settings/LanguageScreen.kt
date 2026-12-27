@@ -24,19 +24,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.phsar_agri.R
-import com.example.phsar_agri.ui.theme.AccentSurface
 import com.example.phsar_agri.ui.theme.BorderLight
 import com.example.phsar_agri.ui.theme.SurfaceWhite
-import com.example.phsar_agri.ui.theme.TextSecondary
-import com.example.phsar_agri.ui.theme.TextTertiary
 
 @Composable
 fun LanguageScreen(onBack: () -> Unit) {
+    // "en" or "km" (Android remembers it)
+    val current = AppLanguage.current()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -47,7 +48,11 @@ fun LanguageScreen(onBack: () -> Unit) {
                 Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back")
             }
         }
-        Text("App language", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+        Text(
+            stringResource(R.string.language),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.SemiBold
+        )
         Spacer(Modifier.height(20.dp))
 
         // One card with both languages, like your design
@@ -59,16 +64,20 @@ fun LanguageScreen(onBack: () -> Unit) {
                 .border(1.dp, BorderLight, RoundedCornerShape(16.dp))
                 .selectableGroup()
         ) {
-            LanguageRow(flag = "🇺🇸", name = "English", selected = true, enabled = true, badge = null)
+            LanguageRow(
+                flag = "🇺🇸",
+                name = "English",
+                selected = current == AppLanguage.ENGLISH,
+                onClick = { AppLanguage.set(AppLanguage.ENGLISH) }
+            )
             HorizontalDivider(color = BorderLight)
-            LanguageRow(flag = "🇰🇭", name = "ខ្មែរ (Khmer)", selected = false, enabled = false, badge = "Coming soon")
+            LanguageRow(
+                flag = "🇰🇭",
+                name = "ខ្មែរ (Khmer)",
+                selected = current == AppLanguage.KHMER,
+                onClick = { AppLanguage.set(AppLanguage.KHMER) }
+            )
         }
-        Spacer(Modifier.height(12.dp))
-        Text(
-            "Khmer translation is coming soon. The app currently uses English.",
-            style = MaterialTheme.typography.bodySmall,
-            color = TextSecondary
-        )
     }
 }
 
@@ -77,13 +86,16 @@ private fun LanguageRow(
     flag: String,
     name: String,
     selected: Boolean,
-    enabled: Boolean,
-    badge: String?
+    onClick: () -> Unit
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = {})
+            .selectable(
+                selected = selected,
+                role = Role.RadioButton,
+                onClick = { if (!selected) onClick() }   // tap → app reloads in this language
+            )
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -92,20 +104,9 @@ private fun LanguageRow(
         Text(
             name,
             style = MaterialTheme.typography.bodyLarge,
-            color = if (enabled) MaterialTheme.colorScheme.onSurface else TextTertiary,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f)
         )
-        if (badge != null) {
-            Text(
-                badge,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier
-                    .background(AccentSurface, RoundedCornerShape(50))
-                    .padding(horizontal = 8.dp, vertical = 3.dp)
-            )
-            Spacer(Modifier.width(8.dp))
-        }
-        RadioButton(selected = selected, onClick = null, enabled = enabled)
+        RadioButton(selected = selected, onClick = null)
     }
 }

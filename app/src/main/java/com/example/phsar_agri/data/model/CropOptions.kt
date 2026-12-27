@@ -1,5 +1,5 @@
 package com.example.phsar_agri.data.model
-
+//// Stores fixed options such as categories, units, and provinces.
 object CropOptions {
 
     /** Matches the category chips on Home (Figma): All, Vegetables, Fruits, Rice */

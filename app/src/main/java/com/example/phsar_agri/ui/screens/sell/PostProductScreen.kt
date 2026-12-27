@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -91,21 +92,25 @@ fun PostProductScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onCancel, enabled = !busy) {
-                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back")
+                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
             }
-            Text("Post New Product", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.post_new_product),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
         }
         Text(
-            "Share your harvest with buyers across Cambodia.",
+            stringResource(R.string.post_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = TextSecondary
         )
         Spacer(Modifier.height(18.dp))
 
         // ----- Photos -----
-        Text("Photos", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Medium)
+        Text(stringResource(R.string.photos), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Medium)
         Text(
-            "Add up to ${CropOptions.MAX_PHOTOS} photos. The first photo is the cover.",
+            stringResource(R.string.photos_hint, CropOptions.MAX_PHOTOS),
             style = MaterialTheme.typography.bodySmall,
             color = TextSecondary
         )
@@ -125,33 +130,33 @@ fun PostProductScreen(
 
         // ----- Details -----
         AppTextField(
-            label = "Product name", value = name,
+            label = stringResource(R.string.product_name), value = name,
             onValueChange = { name = it; viewModel.clearError() },
-            placeholder = "e.g. Fresh tomatoes",
+            placeholder = stringResource(R.string.product_name_hint),
             enabled = !busy
         )
         Spacer(Modifier.height(14.dp))
         AppDropdownField(
-            label = "Category", value = category,
+            label = stringResource(R.string.category), value = category,
             options = CropOptions.categories,
             onSelect = { category = it; viewModel.clearError() },
-            placeholder = "Choose a category",
+            placeholder = stringResource(R.string.choose_category),
             enabled = !busy
         )
         Spacer(Modifier.height(14.dp))
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             AppTextField(
-                label = "Price (USD)", value = price,
+                label = stringResource(R.string.price_usd), value = price,
                 onValueChange = { price = it; viewModel.clearError() },
                 placeholder = "0.00",
                 keyboardType = KeyboardType.Decimal,
-                helperText = "per $unit",
+                helperText = stringResource(R.string.per_unit, unit),
                 enabled = !busy,
                 modifier = Modifier.weight(1f)
             )
             AppDropdownField(
-                label = "Unit", value = unit,
+                label = stringResource(R.string.unit), value = unit,
                 options = CropOptions.units,
                 onSelect = { unit = it },
                 placeholder = "kg",
@@ -161,30 +166,34 @@ fun PostProductScreen(
         }
         Spacer(Modifier.height(14.dp))
         AppTextField(
-            label = "Quantity available", value = quantity,
+            label = stringResource(R.string.quantity_available), value = quantity,
             onValueChange = { quantity = it; viewModel.clearError() },
-            placeholder = "e.g. 120",
+            placeholder = stringResource(R.string.quantity_hint),
             keyboardType = KeyboardType.Decimal,
-            helperText = "In $unit",
+            helperText = stringResource(R.string.in_unit, unit),
             enabled = !busy
         )
         Spacer(Modifier.height(14.dp))
         AppDropdownField(
-            label = "Province", value = location,
+            label = stringResource(R.string.province), value = location,
             options = CropOptions.provinces,
             onSelect = { location = it; viewModel.clearError() },
-            placeholder = "Choose a province",
+            placeholder = stringResource(R.string.choose_province),
             enabled = !busy
         )
         Spacer(Modifier.height(14.dp))
 
         // Description: a bigger, multi-line box
-        Text("Description (optional)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Medium)
+        Text(
+            stringResource(R.string.description_optional),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Medium
+        )
         Spacer(Modifier.height(6.dp))
         OutlinedTextField(
             value = description,
             onValueChange = { if (it.length <= 1000) description = it },
-            placeholder = { Text("Freshness, harvest date, how you grow it…", color = TextTertiary) },
+            placeholder = { Text(stringResource(R.string.description_hint), color = TextTertiary) },
             minLines = 4,
             enabled = !busy,
             shape = RoundedCornerShape(12.dp),
@@ -204,7 +213,7 @@ fun PostProductScreen(
         Spacer(Modifier.height(20.dp))
 
         PrimaryButton(
-            text = "Publish product",
+            text = stringResource(R.string.publish_product),
             onClick = {
                 viewModel.post(
                     context = context,
@@ -223,7 +232,7 @@ fun PostProductScreen(
         if (busy) {
             Spacer(Modifier.height(6.dp))
             Text(
-                "Uploading photos… please wait",
+                stringResource(R.string.uploading_photos),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary,
                 textAlign = TextAlign.Center,
@@ -231,7 +240,7 @@ fun PostProductScreen(
             )
         }
         Spacer(Modifier.height(10.dp))
-        SecondaryButton(text = "Cancel", onClick = onCancel, enabled = !busy)
+        SecondaryButton(text = stringResource(R.string.cancel), onClick = onCancel, enabled = !busy)
         Spacer(Modifier.height(16.dp))
     }
 }

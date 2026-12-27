@@ -1,6 +1,9 @@
 package com.example.phsar_agri.navigation
+// Displays bottom navigation based on user roles.
+
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +19,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -26,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -36,7 +42,7 @@ import com.example.phsar_agri.ui.theme.TextSecondary
 
 data class BottomNavItem(
     val route: String,
-    val label: String,
+    @StringRes val label: Int,        // text from strings.xml (English or Khmer)
     @DrawableRes val iconRes: Int
 )
 
@@ -45,19 +51,20 @@ data class BottomNavItem(
  * Farmer:        Home, Market Prices, Sell, Chat, Profile
  */
 fun bottomNavItems(isFarmer: Boolean): List<BottomNavItem> = buildList {
-    add(BottomNavItem(Routes.HOME, "Home", R.drawable.ic_nav_home))
-    add(BottomNavItem(Routes.MARKET_PRICES, "Market Prices", R.drawable.ic_nav_market))
-    if (isFarmer) add(BottomNavItem(Routes.SELL, "Sell", R.drawable.ic_nav_sell))
-    add(BottomNavItem(Routes.CHAT, "Chat", R.drawable.ic_nav_chat))
-    add(BottomNavItem(Routes.PROFILE, "Profile", R.drawable.ic_nav_profile))
+    add(BottomNavItem(Routes.HOME, R.string.nav_home, R.drawable.ic_nav_home))
+    add(BottomNavItem(Routes.MARKET_PRICES, R.string.nav_market_prices, R.drawable.ic_nav_market))
+    if (isFarmer) add(BottomNavItem(Routes.SELL, R.string.nav_sell, R.drawable.ic_nav_sell))
+    add(BottomNavItem(Routes.CHAT, R.string.nav_chat, R.drawable.ic_nav_chat))
+    add(BottomNavItem(Routes.PROFILE, R.string.nav_profile, R.drawable.ic_nav_profile))
 }
 
-/** Floating rounded bar, matching the Figma design. */
+/** Floating rounded bar, matching the Figma design. badges = route → number (e.g. unread chats). */
 @Composable
 fun BottomNavBar(
     items: List<BottomNavItem>,
     currentRoute: String?,
-    onItemClick: (String) -> Unit
+    onItemClick: (String) -> Unit,
+    badges: Map<String, Int> = emptyMap()
 ) {
     Surface(
         modifier = Modifier
@@ -79,18 +86,25 @@ fun BottomNavBar(
                 if (item.route == Routes.SELL) {
                     SellNavItem(item, selected, { onItemClick(item.route) }, Modifier.weight(1f))
                 } else {
-                    NavItem(item, selected, { onItemClick(item.route) }, Modifier.weight(1f))
+                    NavItem(
+                        item = item,
+                        selected = selected,
+                        badge = badges[item.route] ?: 0,
+                        onClick = { onItemClick(item.route) },
+                        modifier = Modifier.weight(1f)
+                    )
                 }
             }
         }
     }
 }
 
-/** Normal tab: icon with a light-green pill when selected. */
+/** Normal tab: icon with a light-green pill when selected, and a red number if badge > 0. */
 @Composable
 private fun NavItem(
     item: BottomNavItem,
     selected: Boolean,
+    badge: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -112,16 +126,24 @@ private fun NavItem(
                 ),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                painter = painterResource(item.iconRes),
-                contentDescription = null,
-                tint = contentColor,
-                modifier = Modifier.size(24.dp)
-            )
+            BadgedBox(
+                badge = {
+                    if (badge > 0) {
+                        Badge { Text(if (badge > 99) "99+" else "$badge") }
+                    }
+                }
+            ) {
+                Icon(
+                    painter = painterResource(item.iconRes),
+                    contentDescription = null,
+                    tint = contentColor,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
         Spacer(Modifier.height(8.dp))
         Text(
-            text = item.label,
+            text = stringResource(item.label),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             color = contentColor,
@@ -167,7 +189,7 @@ private fun SellNavItem(
         }
         Spacer(Modifier.height(8.dp))
         Text(
-            text = item.label,
+            text = stringResource(item.label),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.primary,

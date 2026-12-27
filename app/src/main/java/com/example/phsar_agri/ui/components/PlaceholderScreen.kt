@@ -1,5 +1,5 @@
 package com.example.phsar_agri.ui.components
-
+// Displays a temporary placeholder screen.
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer

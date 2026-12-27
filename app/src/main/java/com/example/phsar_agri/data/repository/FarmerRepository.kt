@@ -1,5 +1,5 @@
 package com.example.phsar_agri.data.repository
-
+// Retrieves public farmer information.
 import com.example.phsar_agri.data.model.User
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await

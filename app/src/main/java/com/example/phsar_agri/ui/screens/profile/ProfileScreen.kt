@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -27,24 +26,28 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.phsar_agri.R
 import com.example.phsar_agri.data.model.User
+import com.example.phsar_agri.data.model.UserRole
 import com.example.phsar_agri.ui.components.SecondaryButton
-import com.example.phsar_agri.ui.theme.AccentSurface
+import com.example.phsar_agri.ui.components.UserAvatar
+import com.example.phsar_agri.ui.screens.settings.AppLanguage
 import com.example.phsar_agri.ui.theme.BorderLight
 import com.example.phsar_agri.ui.theme.SurfaceWhite
 import com.example.phsar_agri.ui.theme.TextSecondary
 import com.example.phsar_agri.ui.theme.TextTertiary
-import com.example.phsar_agri.ui.components.UserAvatar
+
 /** Same layout for Farmer and Buyer (your requirement) — only the data differs. */
 @Composable
 fun ProfileScreen(
     user: User?,
     onSwitchRole: () -> Unit,
     onEditProfile: () -> Unit,
+    onPublicProfile: () -> Unit,
     onLanguage: () -> Unit,
     onHelp: () -> Unit,
     onLogout: () -> Unit
@@ -56,13 +59,30 @@ fun ProfileScreen(
         return
     }
 
+    // Only farmers have a public profile (with products and reviews)
+    val isFarmer = UserRole.FARMER in user.roles
+
+    // "farmer" → Farmer / កសិករ
+    val roleName = when (user.activeRole) {
+        UserRole.FARMER -> stringResource(R.string.role_farmer)
+        UserRole.BUYER -> stringResource(R.string.role_buyer)
+        else -> user.activeRole.replaceFirstChar { it.uppercase() }
+    }
+
+    // Shown on the right of the Language row
+    val languageName = if (AppLanguage.current() == AppLanguage.KHMER) "ខ្មែរ" else "English"
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        Text("Profile", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+        Text(
+            stringResource(R.string.profile_title),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.SemiBold
+        )
         Spacer(Modifier.height(20.dp))
 
         // ----- Photo, name, contact -----
@@ -74,9 +94,15 @@ fun ProfileScreen(
             Spacer(Modifier.height(12.dp))
             Text(user.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(2.dp))
-            Text(user.email, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            // Phone users have no email → don't show an empty line
+            if (user.email.isNotBlank()) {
+                Text(user.email, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            }
             Text(
-                "Phone: ${user.phoneNumber.ifBlank { "Not added" }}",
+                stringResource(
+                    R.string.phone_label,
+                    user.phoneNumber.ifBlank { stringResource(R.string.not_added) }
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextSecondary
             )
@@ -95,25 +121,38 @@ fun ProfileScreen(
                 .border(1.dp, BorderLight, RoundedCornerShape(16.dp))
                 .padding(16.dp)
         ) {
-            Text("Current Role", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+            Text(
+                stringResource(R.string.current_role),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextSecondary
+            )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = user.activeRole.replaceFirstChar { it.uppercase() },
+                text = roleName,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary
             )
             Spacer(Modifier.height(12.dp))
-            SecondaryButton(text = "Switch Role", onClick = onSwitchRole)
+            SecondaryButton(text = stringResource(R.string.switch_role), onClick = onSwitchRole)
         }
         Spacer(Modifier.height(16.dp))
 
         // ----- Menu -----
-        MenuRow(R.drawable.ic_edit, "Edit profile", value = null, onClick = onEditProfile)
+        MenuRow(R.drawable.ic_edit, stringResource(R.string.edit_profile), value = null, onClick = onEditProfile)
         Spacer(Modifier.height(10.dp))
-        MenuRow(R.drawable.ic_language, "Language", value = "English", onClick = onLanguage)
+        if (isFarmer) {
+            MenuRow(
+                R.drawable.ic_nav_profile,
+                stringResource(R.string.my_public_profile),
+                value = null,
+                onClick = onPublicProfile
+            )
+            Spacer(Modifier.height(10.dp))
+        }
+        MenuRow(R.drawable.ic_language, stringResource(R.string.language), value = languageName, onClick = onLanguage)
         Spacer(Modifier.height(10.dp))
-        MenuRow(R.drawable.ic_help, "Help & support", value = null, onClick = onHelp)
+        MenuRow(R.drawable.ic_help, stringResource(R.string.help_support), value = null, onClick = onHelp)
         Spacer(Modifier.height(16.dp))
 
         // ----- Log out -----
@@ -128,7 +167,7 @@ fun ProfileScreen(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                "Log out",
+                stringResource(R.string.log_out),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary

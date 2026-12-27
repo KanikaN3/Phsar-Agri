@@ -1,6 +1,5 @@
 package com.example.phsar_agri.ui.screens.sell
 
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -42,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.phsar_agri.R
 import com.example.phsar_agri.data.model.CropOptions
+import com.example.phsar_agri.ui.components.AppMessages
 import com.example.phsar_agri.ui.components.PhotoPickerRow
 import com.example.phsar_agri.ui.components.PrimaryButton
 import com.example.phsar_agri.ui.screens.auth.ErrorMessage
@@ -66,12 +67,13 @@ fun EditProductScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
+    val savedText = stringResource(R.string.changes_saved)
 
     LaunchedEffect(cropId) { viewModel.load(cropId) }
 
     LaunchedEffect(uiState.isSaved) {
         if (uiState.isSaved) {
-            Toast.makeText(context, "Changes saved", Toast.LENGTH_SHORT).show()
+            AppMessages.success(savedText)   // green pop-up
             onSaved()
         }
     }
@@ -87,9 +89,13 @@ fun EditProductScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onCancel) {
-                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back")
+                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
             }
-            Text("Edit product", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.edit_product),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold
+            )
         }
 
         when {
@@ -109,7 +115,7 @@ fun EditProductScreen(
                     textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(16.dp))
-                PrimaryButton(text = "Go back", onClick = onCancel)
+                PrimaryButton(text = stringResource(R.string.go_back), onClick = onCancel)
             }
 
             else -> Column(
@@ -124,7 +130,7 @@ fun EditProductScreen(
 
                 // Photos
                 Column {
-                    FieldLabel("Photos (${uiState.photoCount}/${CropOptions.MAX_PHOTOS})")
+                    FieldLabel(stringResource(R.string.photos_count, uiState.photoCount, CropOptions.MAX_PHOTOS))
                     Spacer(Modifier.height(6.dp))
                     PhotoPickerRow(
                         imageUrls = uiState.keptImageUrls,
@@ -141,13 +147,19 @@ fun EditProductScreen(
                     )
                 }
 
-                FormField("Product name", uiState.name, viewModel::onNameChange, enabled)
+                FormField(stringResource(R.string.product_name), uiState.name, viewModel::onNameChange, enabled)
 
-                FormDropdown("Category", uiState.category, CropOptions.categories, viewModel::onCategoryChange, enabled)
+                FormDropdown(
+                    stringResource(R.string.category),
+                    uiState.category,
+                    CropOptions.categories,
+                    viewModel::onCategoryChange,
+                    enabled
+                )
 
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     FormField(
-                        label = "Price (USD)",
+                        label = stringResource(R.string.price_usd),
                         value = uiState.priceText,
                         onValueChange = viewModel::onPriceChange,
                         enabled = enabled,
@@ -155,7 +167,7 @@ fun EditProductScreen(
                         modifier = Modifier.weight(1.2f)
                     )
                     FormDropdown(
-                        label = "Unit",
+                        label = stringResource(R.string.unit),
                         value = uiState.unit,
                         options = CropOptions.units,
                         onSelect = viewModel::onUnitChange,
@@ -165,17 +177,23 @@ fun EditProductScreen(
                 }
 
                 FormField(
-                    label = "Quantity available",
+                    label = stringResource(R.string.quantity_available),
                     value = uiState.quantityText,
                     onValueChange = viewModel::onQuantityChange,
                     enabled = enabled,
                     keyboardType = KeyboardType.Decimal
                 )
 
-                FormDropdown("Province", uiState.location, CropOptions.provinces, viewModel::onLocationChange, enabled)
+                FormDropdown(
+                    stringResource(R.string.province),
+                    uiState.location,
+                    CropOptions.provinces,
+                    viewModel::onLocationChange,
+                    enabled
+                )
 
                 FormField(
-                    label = "Description (optional)",
+                    label = stringResource(R.string.description_optional),
                     value = uiState.description,
                     onValueChange = { if (it.length <= 1000) viewModel.onDescriptionChange(it) },
                     enabled = enabled,
@@ -187,12 +205,13 @@ fun EditProductScreen(
 
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     PrimaryButton(
-                        text = if (uiState.isSaving) "Saving…" else "Save changes",
+                        text = if (uiState.isSaving) stringResource(R.string.saving)
+                        else stringResource(R.string.save_changes),
                         onClick = { viewModel.save(context) }
                     )
                     if (uiState.isSaving && uiState.newPhotos.isNotEmpty()) {
                         Text(
-                            "Uploading new photos… please wait",
+                            stringResource(R.string.uploading_new_photos),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextSecondary,
                             modifier = Modifier.fillMaxWidth(),
@@ -204,7 +223,7 @@ fun EditProductScreen(
                         enabled = enabled,
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier.fillMaxWidth().height(52.dp)
-                    ) { Text("Cancel", color = TextSecondary) }
+                    ) { Text(stringResource(R.string.cancel), color = TextSecondary) }
                 }
                 Spacer(Modifier.height(16.dp))
             }

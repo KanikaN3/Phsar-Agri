@@ -1,4 +1,6 @@
 package com.example.phsar_agri.ui.components
+// Provides a reusable primary button.
+
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height

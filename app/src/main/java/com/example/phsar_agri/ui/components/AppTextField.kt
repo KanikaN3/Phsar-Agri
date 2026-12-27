@@ -1,4 +1,7 @@
 package com.example.phsar_agri.ui.components
+// Provides a reusable text input component.
+
+
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer

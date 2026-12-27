@@ -1,4 +1,6 @@
 package com.example.phsar_agri.ui.components
+// Displays a user's profile photo or initial.
+
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -52,11 +54,19 @@ fun UserAvatar(
 }
 
 /**
- * Ask Cloudinary for a small square version of the photo (faster to load).
- * Example: .../upload/abc.jpg → .../upload/c_fill,w_300,h_300,f_auto,q_auto/abc.jpg
+ * Ask Cloudinary for a smaller version of the photo (faster to load), already cut to the
+ * SAME SHAPE as the box it goes in. "g_center" = keep the MIDDLE of the photo
+ * (where the main product usually is).
+ *
+ * @param width  how wide the box is on screen
+ * @param ratio  box width ÷ height. 1f = square (avatars, chat photos), 1.5f = product cards.
+ *
+ * Example: .../upload/abc.jpg → .../upload/c_fill,g_center,w_720,h_480,f_auto,q_auto/abc.jpg
+ * (Only the small copy is cut. The original photo on Cloudinary stays whole.)
  */
-fun cloudinaryThumbnail(url: String, size: Dp): String {
+fun cloudinaryThumbnail(url: String, width: Dp, ratio: Float = 1f): String {
     if (!url.contains("res.cloudinary.com") || !url.contains("/upload/")) return url
-    val px = (size.value * 3).toInt()   // ~3 pixels per dp on most phones
-    return url.replace("/upload/", "/upload/c_fill,w_$px,h_$px,f_auto,q_auto/")
+    val w = (width.value * 3).toInt()          // ~3 pixels per dp on most phones
+    val h = (w / ratio).toInt().coerceAtLeast(1)
+    return url.replace("/upload/", "/upload/c_fill,g_center,w_$w,h_$h,f_auto,q_auto/")
 }

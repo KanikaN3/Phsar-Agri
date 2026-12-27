@@ -3,7 +3,7 @@ package com.example.phsar_agri.ui.screens.settings
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
-import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -34,11 +34,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.phsar_agri.R
+import com.example.phsar_agri.ui.components.AppMessages
 import com.example.phsar_agri.ui.components.PrimaryButton
 import com.example.phsar_agri.ui.theme.BorderLight
 import com.example.phsar_agri.ui.theme.SurfaceWhite
@@ -48,34 +50,21 @@ import com.example.phsar_agri.ui.theme.TextTertiary
 // ⚠️ Change this to your team's real email address
 private const val SUPPORT_EMAIL = "phsariagri@gmail.com"
 
-private data class Faq(val question: String, val answer: String)
+/** Question + answer, saved as string IDs so they show in English or Khmer. */
+private data class Faq(@StringRes val question: Int, @StringRes val answer: Int)
 
 private val faqs = listOf(
-    Faq(
-        "How do I post a product?",
-        "Switch to the Farmer role in Profile, then tap the green Sell button and choose Post New Product."
-    ),
-    Faq(
-        "How do I contact a farmer?",
-        "Open a product or the farmer's profile, then tap Chat to send a message or Call to phone them. You need to log in to chat."
-    ),
-    Faq(
-        "Can I be a farmer and a buyer?",
-        "Yes. One account can use both roles. Go to Profile → Switch Role to activate or switch."
-    ),
-    Faq(
-        "How do I pay and get my products?",
-        "Phsar-Agri does not handle payments or delivery. Buyers and farmers agree on payment and delivery directly."
-    ),
-    Faq(
-        "Are the market prices official?",
-        "No. Market prices in this app are sample reference data for demonstration, not official prices."
-    )
+    Faq(R.string.faq1_q, R.string.faq1_a),
+    Faq(R.string.faq2_q, R.string.faq2_a),
+    Faq(R.string.faq3_q, R.string.faq3_a),
+    Faq(R.string.faq4_q, R.string.faq4_a),
+    Faq(R.string.faq5_q, R.string.faq5_a)
 )
 
 @Composable
 fun HelpScreen(onBack: () -> Unit) {
     val context = LocalContext.current
+    val noEmailAppText = stringResource(R.string.no_email_app)
     // Which question is open (0 = the first one, like your design; -1 = none)
     var openIndex by rememberSaveable { mutableIntStateOf(0) }
 
@@ -89,13 +78,17 @@ fun HelpScreen(onBack: () -> Unit) {
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) {
-                    Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back")
+                    Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
                 }
-                Text("Help & support", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                Text(
+                    stringResource(R.string.help_support),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
             Spacer(Modifier.height(12.dp))
 
-            Text("FAQ", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.faq), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(12.dp))
 
             faqs.forEachIndexed { index, faq ->
@@ -109,12 +102,12 @@ fun HelpScreen(onBack: () -> Unit) {
 
             Spacer(Modifier.height(8.dp))
             Text(
-                "Ratings and reviews come from app users and are not verified purchases.",
+                stringResource(R.string.reviews_users_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary
             )
             Spacer(Modifier.height(4.dp))
-            Text("Phsar-Agri · version 1.0", style = MaterialTheme.typography.bodySmall, color = TextTertiary)
+            Text(stringResource(R.string.version_label), style = MaterialTheme.typography.bodySmall, color = TextTertiary)
             Spacer(Modifier.height(16.dp))
         }
 
@@ -126,14 +119,14 @@ fun HelpScreen(onBack: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                "Still need help?",
+                stringResource(R.string.still_need_help),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextSecondary,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(8.dp))
             PrimaryButton(
-                text = "Send us a message",
+                text = stringResource(R.string.send_us_message),
                 onClick = {
                     // Open the phone's email app with our address and a subject filled in
                     val intent = Intent(Intent.ACTION_SENDTO).apply {
@@ -144,7 +137,7 @@ fun HelpScreen(onBack: () -> Unit) {
                     try {
                         context.startActivity(intent)
                     } catch (e: ActivityNotFoundException) {
-                        Toast.makeText(context, "No email app found on this phone.", Toast.LENGTH_SHORT).show()
+                        AppMessages.warning(noEmailAppText)   // yellow pop-up
                     }
                 }
             )
@@ -171,7 +164,7 @@ private fun FaqCard(faq: Faq, expanded: Boolean, onClick: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                faq.question,
+                stringResource(faq.question),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (expanded) FontWeight.SemiBold else FontWeight.Normal,
                 modifier = Modifier.weight(1f)
@@ -179,7 +172,8 @@ private fun FaqCard(faq: Faq, expanded: Boolean, onClick: () -> Unit) {
             Spacer(Modifier.width(8.dp))
             Icon(
                 painterResource(R.drawable.ic_chevron_right),
-                contentDescription = if (expanded) "Hide answer" else "Show answer",
+                contentDescription = if (expanded) stringResource(R.string.hide_answer)
+                else stringResource(R.string.show_answer),
                 tint = TextTertiary,
                 modifier = Modifier
                     .size(20.dp)
@@ -188,7 +182,7 @@ private fun FaqCard(faq: Faq, expanded: Boolean, onClick: () -> Unit) {
         }
         if (expanded) {
             Spacer(Modifier.height(8.dp))
-            Text(faq.answer, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            Text(stringResource(faq.answer), style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
         }
     }
 }

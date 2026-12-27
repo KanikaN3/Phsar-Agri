@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -86,9 +87,13 @@ fun EditProfileScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onCancel) {
-                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = "Back")
+                Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.back))
             }
-            Text("Edit profile", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.edit_profile),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
         }
         Spacer(Modifier.height(16.dp))
 
@@ -109,41 +114,45 @@ fun EditProfileScreen(
                 },
                 enabled = !uiState.isUploadingPhoto && !uiState.isLoading
             ) {
-                Text(if (uiState.isUploadingPhoto) "Uploading…" else "Change photo")
+                Text(
+                    if (uiState.isUploadingPhoto) stringResource(R.string.uploading)
+                    else stringResource(R.string.change_photo)
+                )
             }
         }
         Spacer(Modifier.height(12.dp))
 
         AppTextField(
-            label = "Full name", value = name,
+            label = stringResource(R.string.full_name), value = name,
             onValueChange = { name = it; viewModel.clearError() },
-            placeholder = "Enter your full name",
+            placeholder = stringResource(R.string.full_name_hint),
             enabled = !uiState.isLoading
         )
         Spacer(Modifier.height(14.dp))
         AppTextField(
-            label = "Email address", value = user.email,
+            label = stringResource(R.string.email_address), value = user.email,
             onValueChange = {},
             placeholder = "",
-            helperText = "Email can't be changed.",
+            helperText = stringResource(R.string.email_cant_change),
             enabled = false
         )
         Spacer(Modifier.height(14.dp))
         AppTextField(
-            label = if (isFarmer) "Phone number" else "Phone number (optional)",
+            label = if (isFarmer) stringResource(R.string.phone_number)
+            else stringResource(R.string.phone_number_optional),
             value = phone,
             onValueChange = { phone = it; viewModel.clearError() },
-            placeholder = "e.g. 012 345 678",
+            placeholder = stringResource(R.string.phone_hint),
             keyboardType = KeyboardType.Phone,
-            helperText = if (isFarmer) "Buyers call you using this number." else null,
+            helperText = if (isFarmer) stringResource(R.string.buyers_call_you) else null,
             enabled = !uiState.isLoading
         )
         Spacer(Modifier.height(14.dp))
         AppTextField(
-            label = "Location", value = location,
+            label = stringResource(R.string.location), value = location,
             onValueChange = { location = it; viewModel.clearError() },
-            placeholder = "e.g. Phnom Penh",
-            helperText = "Your province or city.",
+            placeholder = stringResource(R.string.location_hint),
+            helperText = stringResource(R.string.location_helper),
             enabled = !uiState.isLoading
         )
 
@@ -154,13 +163,13 @@ fun EditProfileScreen(
         Spacer(Modifier.height(24.dp))
 
         PrimaryButton(
-            text = "Save changes",
+            text = stringResource(R.string.save_changes),
             onClick = { viewModel.save(name, phone, location, isFarmer) },
             isLoading = uiState.isLoading,
             enabled = !uiState.isUploadingPhoto
         )
         Spacer(Modifier.height(12.dp))
-        SecondaryButton(text = "Cancel", onClick = onCancel, enabled = !uiState.isLoading)
+        SecondaryButton(text = stringResource(R.string.cancel), onClick = onCancel, enabled = !uiState.isLoading)
         Spacer(Modifier.height(16.dp))
     }
 }

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -52,6 +53,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -62,6 +64,7 @@ import coil3.compose.AsyncImage
 import com.example.phsar_agri.R
 import com.example.phsar_agri.data.model.Crop
 import com.example.phsar_agri.data.model.CropOptions
+import com.example.phsar_agri.ui.components.categoryLabel
 import com.example.phsar_agri.ui.components.cloudinaryThumbnail
 import com.example.phsar_agri.ui.components.priceLabel
 import com.example.phsar_agri.ui.components.quantityLabel
@@ -125,7 +128,7 @@ fun HomeScreen(
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, BorderLight),
                         colors = ButtonDefaults.outlinedButtonColors(containerColor = SurfaceWhite)
-                    ) { Text("Log In", fontWeight = FontWeight.SemiBold) }
+                    ) { Text(stringResource(R.string.log_in), fontWeight = FontWeight.SemiBold) }
                 }
             }
         }
@@ -135,7 +138,7 @@ fun HomeScreen(
             OutlinedTextField(
                 value = query,
                 onValueChange = viewModel::onQueryChange,
-                placeholder = { Text("Search products or location", color = TextTertiary) },
+                placeholder = { Text(stringResource(R.string.search_products), color = TextTertiary) },
                 leadingIcon = {
                     Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = TextSecondary)
                 },
@@ -143,7 +146,10 @@ fun HomeScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (query.isNotEmpty()) {
                             IconButton(onClick = { viewModel.onQueryChange("") }) {
-                                Icon(painterResource(R.drawable.ic_close), contentDescription = "Clear search")
+                                Icon(
+                                    painterResource(R.drawable.ic_close),
+                                    contentDescription = stringResource(R.string.clear_search)
+                                )
                             }
                         }
                         IconButton(onClick = { showFilters = true }) {
@@ -153,7 +159,7 @@ fun HomeScreen(
                             ) {
                                 Icon(
                                     painterResource(R.drawable.ic_tune),
-                                    contentDescription = "Filter products",
+                                    contentDescription = stringResource(R.string.filter_products),
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             }
@@ -180,7 +186,8 @@ fun HomeScreen(
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(listOf(ALL_CATEGORIES) + CropOptions.categories) { cat ->
                     CategoryChip(
-                        text = cat,
+                        // Firebase keeps the English word; the chip shows it in the app language
+                        text = if (cat == ALL_CATEGORIES) stringResource(R.string.category_all) else categoryLabel(cat),
                         selected = uiState.filters.category == cat,
                         onClick = { viewModel.onCategoryChange(cat) }
                     )
@@ -193,7 +200,7 @@ fun HomeScreen(
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "Explore products",
+                        stringResource(R.string.explore_products),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f)
@@ -201,7 +208,8 @@ fun HomeScreen(
                     if (!uiState.isLoading) {
                         val n = uiState.products.size
                         Text(
-                            if (n == 1) "1 listing" else "$n listings",
+                            if (n == 1) stringResource(R.string.listing_one)
+                            else stringResource(R.string.listings_count, n),
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextSecondary
                         )
@@ -212,12 +220,13 @@ fun HomeScreen(
                 if (active > 0) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            if (active == 1) "1 filter on" else "$active filters on",
+                            if (active == 1) stringResource(R.string.filter_on_one)
+                            else stringResource(R.string.filters_on_count, active),
                             style = MaterialTheme.typography.bodySmall,
                             color = TextSecondary,
                             modifier = Modifier.weight(1f)
                         )
-                        TextButton(onClick = viewModel::clearFilters) { Text("Clear all") }
+                        TextButton(onClick = viewModel::clearFilters) { Text(stringResource(R.string.clear_all)) }
                     }
                 }
             }
@@ -239,13 +248,13 @@ fun HomeScreen(
             }
 
             uiState.totalCount == 0 -> fullWidth {
-                MessageBox("No products yet. Check back soon!")
+                MessageBox(stringResource(R.string.no_products_yet))
             }
 
             uiState.products.isEmpty() -> fullWidth {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                    MessageBox("No products match your search or filters.")
-                    TextButton(onClick = viewModel::clearFilters) { Text("Clear all") }
+                    MessageBox(stringResource(R.string.no_products_match))
+                    TextButton(onClick = viewModel::clearFilters) { Text(stringResource(R.string.clear_all)) }
                 }
             }
 
@@ -255,7 +264,7 @@ fun HomeScreen(
                 }
                 fullWidth {
                     Text(
-                        "Products from all farmers across Cambodia.",
+                        stringResource(R.string.products_footer),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary,
                         modifier = Modifier.padding(top = 8.dp)
@@ -301,13 +310,13 @@ private fun HomeBanner() {
                 .padding(horizontal = 16.dp)
         ) {
             Text(
-                "Fresh Crops Directly from Farmers",
+                stringResource(R.string.banner_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = Color.White
             )
             Text(
-                "Support local Cambodian growers and get fair prices",
+                stringResource(R.string.banner_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color.White.copy(alpha = 0.9f)
             )
@@ -344,12 +353,13 @@ private fun ProductCard(crop: Crop, onClick: () -> Unit) {
             .clickable(onClick = onClick)
     ) {
         AsyncImage(
-            model = crop.imageUrls.firstOrNull()?.let { cloudinaryThumbnail(it, 240.dp) },
+            // Cloudinary cuts a 3:2 copy that matches this box, keeping the main object in view
+            model = crop.imageUrls.firstOrNull()?.let { cloudinaryThumbnail(it, 240.dp, ratio = CARD_PHOTO_RATIO) },
             contentDescription = crop.name,
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(110.dp)
+                .aspectRatio(CARD_PHOTO_RATIO)   // same 3:2 shape as the Cloudinary copy
                 .background(AccentSurface)
         )
         Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
@@ -397,3 +407,6 @@ private fun MessageBox(text: String) {
             .padding(vertical = 32.dp)
     )
 }
+
+/** Product card photo shape: 3 wide : 2 tall. */
+private const val CARD_PHOTO_RATIO = 1.5f

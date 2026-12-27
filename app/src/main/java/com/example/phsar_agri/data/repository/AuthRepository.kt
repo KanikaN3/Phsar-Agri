@@ -1,3 +1,4 @@
+// Defines the structure and display format of market prices.
 package com.example.phsar_agri.data.repository
 
 import com.example.phsar_agri.data.model.User
@@ -25,11 +26,7 @@ class AuthRepository(
     val isLoggedIn: Boolean
         get() = auth.currentUser != null
 
-    /**
-     * 1. Create the account in Firebase Authentication (email + password).
-     * 2. Save the profile in Firestore: users/{uid}.
-     * If step 2 fails, delete the account from step 1 so no "half account" is left.
-     */
+
     suspend fun register(
         name: String,
         email: String,
